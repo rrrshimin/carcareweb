@@ -1,5 +1,6 @@
 /**
- * Post-vite: prerender published DE product pages into dist/de/.
+ * Post-vite: prerender published DE product pages + guides + hub into dist/de/.
+ * Only `dist/de/blog` is replaced; existing product HTML under dist/de/ is rewritten, not deleted as a tree.
  */
 import { execSync } from "node:child_process";
 import fs from "node:fs";
@@ -32,6 +33,12 @@ function buildProdDePageHtml(shellHtml, { appHtml, headSeo, lang }) {
   return html;
 }
 
+execSync("node scripts/generate-fr-registry-prod.mjs", {
+  cwd: projectRoot,
+  stdio: "inherit",
+  env: process.env,
+});
+
 const prodSsgEnv = { ...process.env, DE_POC: undefined, FR_POC: undefined };
 delete prodSsgEnv.DE_POC;
 delete prodSsgEnv.FR_POC;
@@ -46,6 +53,11 @@ const {
   renderDeProductAppHtml,
   buildDeProductHeadHtml,
   getDeProductSsgPaths,
+  renderLocalizedGuideAppHtml,
+  buildLocalizedGuideHeadHtml,
+  renderDeBlogHubAppHtml,
+  buildDeBlogHubHeadHtml,
+  getPublishedSsgPaths,
   pathToStaticRelativeDir,
 } = await import(pathToFileURL(path.join(ssrOutDir, "entry-server-prod-ssg.js")).href);
 
@@ -55,8 +67,14 @@ if (!fs.existsSync(shellPath)) {
   process.exit(1);
 }
 
+const deBlogRoot = path.join(distDir, "de", "blog");
+if (fs.existsSync(deBlogRoot)) {
+  fs.rmSync(deBlogRoot, { recursive: true });
+}
+
 const shellHtml = fs.readFileSync(shellPath, "utf8");
 const productPaths = getDeProductSsgPaths();
+const articlePaths = getPublishedSsgPaths();
 const written = [];
 
 for (const productPath of productPaths) {
@@ -68,6 +86,33 @@ for (const productPath of productPaths) {
   const outFile = path.join(outDir, "index.html");
   fs.writeFileSync(outFile, html, "utf8");
   written.push(outFile);
+}
+
+for (const articlePath of articlePaths) {
+  const appHtml = renderLocalizedGuideAppHtml(articlePath);
+  const headSeo = buildLocalizedGuideHeadHtml(articlePath);
+  const html = buildProdDePageHtml(shellHtml, { appHtml, headSeo, lang: "de" });
+  const outDir = path.join(distDir, ...pathToStaticRelativeDir(articlePath).split("/"));
+  fs.mkdirSync(outDir, { recursive: true });
+  const outFile = path.join(outDir, "index.html");
+  fs.writeFileSync(outFile, html, "utf8");
+  written.push(outFile);
+}
+
+if (articlePaths.length > 0) {
+  const hubPath = "/de/blog";
+  const hubAppHtml = renderDeBlogHubAppHtml();
+  const hubHeadSeo = buildDeBlogHubHeadHtml();
+  const hubHtml = buildProdDePageHtml(shellHtml, {
+    appHtml: hubAppHtml,
+    headSeo: hubHeadSeo,
+    lang: "de",
+  });
+  const hubOutDir = path.join(distDir, ...pathToStaticRelativeDir(hubPath).split("/"));
+  fs.mkdirSync(hubOutDir, { recursive: true });
+  const hubOutFile = path.join(hubOutDir, "index.html");
+  fs.writeFileSync(hubOutFile, hubHtml, "utf8");
+  written.push(hubOutFile);
 }
 
 console.log(`de-prod-ssg: wrote ${written.length} static page(s) under ${distDir}:`);

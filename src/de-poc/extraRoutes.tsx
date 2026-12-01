@@ -1,4 +1,6 @@
 import { Route } from "react-router-dom";
+import { LocalizedGuideArticle } from "../pages/blog/LocalizedGuideArticle";
+import DeBlogPage from "./DeBlogPage";
 import DeLandingPage from "./pages/DeLandingPage";
 import DeCarMaintenanceTrackerPage from "./pages/DeCarMaintenanceTrackerPage";
 import DeCarServiceHistoryPage from "./pages/DeCarServiceHistoryPage";
@@ -12,7 +14,8 @@ import DeFleetMaintenanceAppPage from "./pages/DeFleetMaintenanceAppPage";
 import DeSmallBusinessFleetManagementAppPage from "./pages/DeSmallBusinessFleetManagementAppPage";
 import DeCarRentalFleetMaintenanceAppPage from "./pages/DeCarRentalFleetMaintenanceAppPage";
 import DeVehicleMaintenanceAppForDealersPage from "./pages/DeVehicleMaintenanceAppForDealersPage";
-import { DE_HOME_PATH } from "./deSiteChrome";
+import { DE_BLOG_HUB_PATH, DE_HOME_PATH } from "./deSiteChrome";
+import { getDePreviewRegistryEntries } from "./registry";
 
 /** DE preview build only (Vite alias when DE_POC=1). */
 export const dePocRouteElement = (
@@ -36,5 +39,13 @@ export const dePocRouteElement = (
       path="/de/wartungsdokumentation-autohandel"
       element={<DeVehicleMaintenanceAppForDealersPage />}
     />
+    <Route path={DE_BLOG_HUB_PATH} element={<DeBlogPage />} />
+    {getDePreviewRegistryEntries().map((entry) => (
+      <Route
+        key={entry.path}
+        path={entry.path}
+        element={<LocalizedGuideArticle content={entry.content} />}
+      />
+    ))}
   </>
 );

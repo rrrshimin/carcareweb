@@ -1,8 +1,11 @@
+import type { LocalizedGuideRegistryEntry } from "../content/guides/types";
 import type { HreflangAlternate } from "../lib/pageSeoHead";
+import { SITE_URL } from "../lib/pageSeoHead";
 import { EN_TO_FR_PRODUCT_PATH } from "../fr-poc/frSiteChrome";
 import { DE_PRODUCT_PREVIEW_PATHS } from "./deProductPreviewMeta";
 
 export const DE_HOME_PATH = "/de";
+export const DE_BLOG_HUB_PATH = "/de/blog";
 
 export const DE_PRODUCT_PATHS = DE_PRODUCT_PREVIEW_PATHS;
 
@@ -38,9 +41,14 @@ export function isDeProductSitePath(pathname: string): boolean {
   return (DE_PRODUCT_PATHS as readonly string[]).includes(stripTrailingSlash(pathname));
 }
 
-/** DE product marketing shell (localized nav/footer). */
+export function isDeBlogSitePath(pathname: string): boolean {
+  const p = stripTrailingSlash(pathname);
+  return p === DE_BLOG_HUB_PATH || p.startsWith(`${DE_BLOG_HUB_PATH}/`);
+}
+
+/** DE product marketing shell or DE blog (localized nav/footer). */
 export function isDeLocalizedMarketingPath(pathname: string): boolean {
-  return isDeProductSitePath(pathname);
+  return isDeBlogSitePath(pathname) || isDeProductSitePath(pathname);
 }
 
 /** Preview hreflang: en + fr (when mapped) + de + x-default en. */
@@ -73,14 +81,28 @@ export function dePocProductHreflangAlternates(path: string): readonly HreflangA
 
 export const DE_SITE = {
   breadcrumbHome: "Startseite",
+  breadcrumbGuides: "Ratgeber",
+  backToGuides: "Zurück zu den Ratgebern",
+  readGuide: "Ratgeber lesen",
   header: {
     features: "Funktionen",
     howItWorks: "So funktioniert's",
     faq: "FAQ",
     forBusiness: "Für Unternehmen",
+    guides: "Ratgeber",
     downloadApp: "App herunterladen",
     openMenu: "Menü öffnen",
     closeMenu: "Menü schließen",
+  },
+  blogHub: {
+    eyebrow: "CarCare Diary Ratgeber",
+    title: "Autowartungs-Ratgeber für den Alltag",
+    lede:
+      "Praktische Anleitungen für Wartung, Servicehistorie, Checklisten und die Fahrzeugdokumentation. Intervalle, Symptome und Tipps, was du festhalten solltest.",
+    ledeAppSuffix: ", einem kostenlosen Serviceheft für iPhone und Android.",
+    seoTitle: "Autowartungs-Ratgeber für den Alltag | CarCare Diary",
+    seoDescription:
+      "Praktische Ratgeber zu Autowartung, Servicehistorie, Checklisten und Fahrzeugdokumentation. Kostenlose Ressourcen von CarCare Diary.",
   },
   footer: {
     tagline:
@@ -123,14 +145,49 @@ export const DE_FOOTER_PRODUCT_LINKS = [
   { to: "/de/so-funktioniert-carcare-diary", label: "So funktioniert CarCare Diary" },
 ] as const;
 
-/** Guide links → published EN blog until DE guides exist. */
 export const DE_FOOTER_GUIDE_LINKS = [
-  { to: "/blog", label: "Alle Ratgeber" },
-  { to: "/blog/car-maintenance-checklist", label: "Wartungscheckliste" },
-  { to: "/blog/how-to-track-car-maintenance", label: "Wartung dokumentieren" },
-  { to: "/blog/what-to-include-in-a-car-service-history", label: "Was gehört in die Wartungshistorie?" },
-  { to: "/blog/how-to-keep-car-service-records-organized", label: "Wartungsunterlagen ordnen" },
+  { to: DE_BLOG_HUB_PATH, label: "Alle Ratgeber" },
+  { to: "/de/blog/auto-wartungscheckliste", label: "Wartungscheckliste" },
+  { to: "/de/blog/autowartung-dokumentieren", label: "Wartung dokumentieren" },
+  { to: "/de/blog/was-gehoert-in-auto-servicehistorie", label: "Was gehört in die Wartungshistorie?" },
+  { to: "/de/blog/auto-serviceunterlagen-organisieren", label: "Wartungsunterlagen ordnen" },
 ] as const;
+
+export function buildDeBlogHubJsonLd(
+  entries: readonly LocalizedGuideRegistryEntry[],
+): Record<string, unknown> {
+  const guides = [...entries].sort((a, b) =>
+    a.content.hero.title.localeCompare(b.content.hero.title, "de"),
+  );
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: DE_SITE.blogHub.title,
+    description: DE_SITE.blogHub.seoDescription,
+    url: `${SITE_URL}${DE_BLOG_HUB_PATH}`,
+    itemListElement: guides.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.content.hero.title,
+      description: entry.content.seo.description,
+      url: `${SITE_URL}${entry.path}`,
+    })),
+  };
+}
+
+export const DE_BLOG_HUB_SEO = {
+  title: DE_SITE.blogHub.seoTitle,
+  description: DE_SITE.blogHub.seoDescription,
+  path: DE_BLOG_HUB_PATH,
+  lang: "de",
+  ogLocale: "de_DE",
+  alternates: [
+    { hreflang: "en", path: "/blog" },
+    { hreflang: "fr", path: "/fr/blog" },
+    { hreflang: "de", path: DE_BLOG_HUB_PATH },
+    { hreflang: "x-default", path: "/blog" },
+  ],
+} as const;
 
 export const DE_HELP_LINKS = [
   { to: "/help", label: "Hilfe-Center" },

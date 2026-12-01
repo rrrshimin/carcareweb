@@ -58,10 +58,10 @@ function WhatItIsSection({ copy }: { copy: HowCarCareDiaryWorksCopy }) {
     <section className="py-16 md:py-24 px-6 sm:px-10 lg:px-16 xl:px-20">
       <div className="max-w-[720px] mx-auto">
         <p className="text-accent text-sm font-semibold tracking-wider uppercase mb-3 text-center">
-          What It Is
+          {copy.whatItIs.eyebrow ?? "What It Is"}
         </p>
         <h2 className="text-3xl md:text-4xl font-semibold mb-6 text-center">
-          What CarCare Diary Is
+          {copy.whatItIs.heading ?? "What CarCare Diary Is"}
         </h2>
         <div className="rounded-2xl border border-panel bg-surface px-8 py-10 flex flex-col gap-4 text-muted leading-relaxed">
           {copy.whatItIs.paragraphs.map((paragraph) => (
@@ -94,7 +94,9 @@ function StepsSection({ copy }: { copy: HowCarCareDiaryWorksCopy }) {
                   <div className="w-9 h-9 rounded-lg bg-brand/12 flex items-center justify-center shrink-0">
                     <Icon className="w-4 h-4 text-accent" />
                   </div>
-                  <span className="text-xs font-semibold text-muted uppercase tracking-wider">Step {item.number}</span>
+                  <span className="text-xs font-semibold text-muted uppercase tracking-wider">
+                    {copy.steps.stepLabel ?? "Step"} {item.number}
+                  </span>
                 </div>
                 <h3 className="text-base font-semibold text-white mb-2">{item.title}</h3>
                 <p className="text-sm leading-relaxed text-muted">{item.body}</p>

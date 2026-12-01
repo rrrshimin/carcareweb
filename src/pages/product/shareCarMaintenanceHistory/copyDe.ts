@@ -132,7 +132,7 @@ export const shareCarMaintenanceHistoryCopyDe: ShareCarMaintenanceHistoryCopy = 
     relatedPrefix: "Mehr dazu:",
     relatedLinks: [
       { to: "/de/digitales-serviceheft-app", label: "Digitales Serviceheft" },
-      { to: "/blog", label: "Autowartungsratgeber" },
+      { to: "/de/blog", label: "Autowartungsratgeber" },
     ],
   },
   faqHeading: "Häufige Fragen",

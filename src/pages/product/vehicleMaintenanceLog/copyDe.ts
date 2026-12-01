@@ -26,7 +26,7 @@ export const vehicleMaintenanceLogCopyDe: VehicleMaintenanceLogCopy = {
       "Viele Autobesitzer sammeln anfangs Rechnungen und merken sich ungefähre Termine. Ohne ein festes System entstehen jedoch schnell Lücken. Mit einem digitalen Wartungsprotokoll kannst du Einträge zügig erfassen und alle Informationen an einem Ort halten.",
     ],
     guideLink: {
-      to: "/blog/what-to-include-in-a-car-service-history",
+      to: "/de/blog/was-gehoert-in-auto-servicehistorie",
       label: "Was in eine Wartungshistorie gehört",
     },
   },
@@ -239,7 +239,7 @@ export const vehicleMaintenanceLogCopyDe: VehicleMaintenanceLogCopy = {
     links: [
       { to: "/de/autowartung-app", label: "Autowartung-App" },
       { to: "/de/wartungshistorie-auto", label: "Wartungshistorie" },
-      { to: "/blog/how-to-track-car-maintenance", label: "Wartung dokumentieren" },
+      { to: "/de/blog/autowartung-dokumentieren", label: "Wartung dokumentieren" },
     ],
   },
 };

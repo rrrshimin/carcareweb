@@ -16,11 +16,19 @@ export type HowCarCareDiaryWorksCopy = {
     body: string;
     subline: string;
   };
-  whatItIs: { paragraphs: readonly string[] };
+  whatItIs: {
+    /** Visible eyebrow; English default in the view if omitted. */
+    eyebrow?: string;
+    /** Visible heading; English default in the view if omitted. */
+    heading?: string;
+    paragraphs: readonly string[];
+  };
   steps: {
     eyebrow: string;
     heading: string;
     intro: string;
+    /** Visible "Step" / "Schritt" prefix; English default in the view if omitted. */
+    stepLabel?: string;
     items: readonly { number: string; title: string; body: string }[];
   };
   track: {

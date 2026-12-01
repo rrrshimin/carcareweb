@@ -105,7 +105,7 @@ export const carServiceHistoryCopyDe: CarServiceHistoryCopy = {
       "fest. Je genauer du dokumentierst, desto hilfreicher ist die Historie später.",
     guidePrefix: "Ausführliche Hinweise zu einzelnen Einträgen:",
     guideLinkLabel: "Welche Angaben gehören in die Servicehistorie?",
-    guidePath: "/blog/what-to-include-in-a-car-service-history",
+    guidePath: "/de/blog/was-gehoert-in-auto-servicehistorie",
   },
   howItHelps: {
     eyebrow: "So funktioniert's",
@@ -177,6 +177,6 @@ export const carServiceHistoryCopyDe: CarServiceHistoryCopy = {
     link2Label: "Wartungsprotokoll",
     link2Path: "/de/wartungsprotokoll-auto",
     link3Label: "Wartungsunterlagen organisieren",
-    link3Path: "/blog/how-to-keep-car-service-records-organized",
+    link3Path: "/de/blog/auto-serviceunterlagen-organisieren",
   },
 };

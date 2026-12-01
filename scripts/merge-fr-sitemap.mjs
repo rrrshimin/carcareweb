@@ -12,10 +12,12 @@ import { fileURLToPath } from "node:url";
 import { EN_TO_FR_BLOG_PATH } from "./data/fr-en-blog-paths.mjs";
 import { EN_TO_FR_PRODUCT_PATH } from "./data/fr-en-product-paths.mjs";
 import { EN_TO_DE_PRODUCT_PATH } from "./data/en-de-product-paths.mjs";
+import { EN_TO_DE_BLOG_PATH } from "./data/en-de-blog-paths.mjs";
 
 const SITE = "https://www.carcarediary.com";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const registryPath = path.join(root, "src/fr-poc/registry.ts");
+const deRegistryPath = path.join(root, "src/de-poc/registry.ts");
 const distSitemap = path.join(root, "dist", "sitemap.xml");
 const publicSitemap = path.join(root, "public", "sitemap.xml");
 
@@ -25,6 +27,9 @@ const FR_TO_EN = Object.fromEntries(
 
 const ENTRY_RE =
   /\{\s*id:\s*"([^"]+)"[\s\S]*?path:\s*"(\/fr\/blog\/[^"]+)"[\s\S]*?published:\s*(true|false)/g;
+
+const DE_ENTRY_RE =
+  /\{\s*id:\s*"([^"]+)"[\s\S]*?path:\s*"(\/de\/blog\/[^"]+)"[\s\S]*?published:\s*(true|false)/g;
 
 function loadFixtureMap() {
   const raw = process.env.FR_PROD_ROUTE_FIXTURE;
@@ -54,14 +59,33 @@ function getPublishedEnFrPairs() {
   return pairs.sort((a, b) => a.frPath.localeCompare(b.frPath));
 }
 
-function alternatesForPair(enPath, frPath) {
+function getPublishedDeBlogByEn() {
+  if (!fs.existsSync(deRegistryPath)) return new Map();
+  const source = fs.readFileSync(deRegistryPath, "utf8");
+  const byEn = new Map();
+  let m;
+  while ((m = DE_ENTRY_RE.exec(source)) !== null) {
+    const dePath = m[2];
+    const pub = m[3] === "true";
+    if (!pub) continue;
+    const enPath = Object.entries(EN_TO_DE_BLOG_PATH).find(([, de]) => de === dePath)?.[0];
+    if (enPath) byEn.set(enPath, dePath);
+  }
+  return byEn;
+}
+
+function alternatesForPair(enPath, frPath, dePath) {
   const enUrl = `${SITE}${enPath}`;
   const frUrl = `${SITE}${frPath}`;
-  return [
+  const lines = [
     `    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />`,
     `    <xhtml:link rel="alternate" hreflang="fr" href="${frUrl}" />`,
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />`,
-  ].join("\n");
+  ];
+  if (dePath) {
+    lines.push(`    <xhtml:link rel="alternate" hreflang="de" href="${SITE}${dePath}" />`);
+  }
+  lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />`);
+  return lines.join("\n");
 }
 
 function alternatesForProductTriple(enPath, frPath, dePath) {
@@ -76,14 +100,18 @@ function alternatesForProductTriple(enPath, frPath, dePath) {
   ].join("\n");
 }
 
-function alternatesForHub() {
+function alternatesForHub(includeDe) {
   const enUrl = `${SITE}/blog`;
   const frUrl = `${SITE}/fr/blog`;
-  return [
+  const lines = [
     `    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />`,
     `    <xhtml:link rel="alternate" hreflang="fr" href="${frUrl}" />`,
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />`,
-  ].join("\n");
+  ];
+  if (includeDe) {
+    lines.push(`    <xhtml:link rel="alternate" hreflang="de" href="${SITE}/de/blog" />`);
+  }
+  lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />`);
+  return lines.join("\n");
 }
 
 function ensureUrlsetXhtmlNs(xml) {
@@ -134,7 +162,11 @@ ${alternateBlock}
 const frUrlEntry = localizedUrlEntry;
 
 let xml = fs.readFileSync(publicSitemap, "utf8");
-const pairs = getPublishedEnFrPairs();
+const deBlogByEn = getPublishedDeBlogByEn();
+const pairs = getPublishedEnFrPairs().map((p) => ({
+  ...p,
+  dePath: deBlogByEn.get(p.enPath),
+}));
 const productTriplets = Object.entries(EN_TO_FR_PRODUCT_PATH)
   .map(([enPath, frPath]) => ({
     enPath,
@@ -153,7 +185,7 @@ if (pairs.length === 0 && productTriplets.length === 0) {
 }
 
 xml = ensureUrlsetXhtmlNs(xml);
-const hubAlt = alternatesForHub();
+const hubAlt = alternatesForHub(deBlogByEn.size > 0);
 
 function allLocs(s) {
   return new Set([...s.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]));
@@ -162,9 +194,11 @@ function allLocs(s) {
 let r = injectAlternatesAfterLoc(xml, `${SITE}/blog`, hubAlt);
 xml = r.xml;
 
-for (const { enPath, frPath } of pairs) {
-  const pairAlt = alternatesForPair(enPath, frPath);
+for (const { enPath, frPath, dePath } of pairs) {
+  const pairAlt = alternatesForPair(enPath, frPath, dePath);
   r = injectAlternatesAfterLoc(xml, `${SITE}${enPath}`, pairAlt);
+  xml = r.xml;
+  r = injectAlternatesAfterLoc(xml, `${SITE}${frPath}`, pairAlt);
   xml = r.xml;
 }
 
@@ -176,22 +210,40 @@ for (const { enPath, frPath, dePath } of productTriplets) {
 
 let locs = allLocs(xml);
 
-for (const { enPath, frPath } of pairs) {
+for (const { enPath, frPath, dePath } of pairs) {
+  const pairAlt = alternatesForPair(enPath, frPath, dePath);
   const frFull = `${SITE}${frPath}`;
   if (!locs.has(frFull)) {
-    const pairAlt = alternatesForPair(enPath, frPath);
     xml = xml.replace("</urlset>", `${frUrlEntry(frPath, lastmod, pairAlt)}\n</urlset>`);
     locs = allLocs(xml);
+  }
+  if (dePath) {
+    const deFull = `${SITE}${dePath}`;
+    if (!locs.has(deFull)) {
+      xml = xml.replace("</urlset>", `${localizedUrlEntry(dePath, lastmod, pairAlt)}\n</urlset>`);
+      locs = allLocs(xml);
+    }
+    r = injectAlternatesAfterLoc(xml, deFull, pairAlt);
+    xml = r.xml;
   }
 }
 
 const frHubFull = `${SITE}/fr/blog`;
+const deHubFull = `${SITE}/de/blog`;
 if (!locs.has(frHubFull)) {
   xml = xml.replace("</urlset>", `${frUrlEntry("/fr/blog", lastmod, hubAlt)}\n</urlset>`);
   locs = allLocs(xml);
 }
+if (deBlogByEn.size > 0 && !locs.has(deHubFull)) {
+  xml = xml.replace("</urlset>", `${localizedUrlEntry("/de/blog", lastmod, hubAlt)}\n</urlset>`);
+  locs = allLocs(xml);
+}
 if (pairs.length > 0) {
   r = injectAlternatesAfterLoc(xml, frHubFull, hubAlt);
+  xml = r.xml;
+}
+if (deBlogByEn.size > 0) {
+  r = injectAlternatesAfterLoc(xml, deHubFull, hubAlt);
   xml = r.xml;
 }
 
@@ -230,5 +282,5 @@ xml = r.xml;
 fs.mkdirSync(path.dirname(distSitemap), { recursive: true });
 fs.writeFileSync(distSitemap, xml, "utf8");
 console.log(
-  `merge-fr-sitemap: ${pairs.length} blog + ${productTriplets.length} product triplet(s) (en/fr/de) — wrote dist/sitemap.xml`,
+  `merge-fr-sitemap: ${pairs.length} blog + ${deBlogByEn.size} DE blog + ${productTriplets.length} product triplet(s) (en/fr/de) — wrote dist/sitemap.xml`,
 );

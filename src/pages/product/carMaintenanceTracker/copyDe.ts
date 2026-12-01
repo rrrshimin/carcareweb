@@ -83,7 +83,7 @@ export const carMaintenanceTrackerCopyDe: CarMaintenanceTrackerCopy = {
     ],
     guidePrefix: "Tipps zum Aufbau einer einfachen Wartungsroutine findest du hier:",
     guideLinkLabel: "Autowartung dokumentieren",
-    guidePath: "/blog/how-to-track-car-maintenance",
+    guidePath: "/de/blog/autowartung-dokumentieren",
   },
   appVsNotes: {
     eyebrow: "Warum eine App?",
@@ -151,7 +151,7 @@ export const carMaintenanceTrackerCopyDe: CarMaintenanceTrackerCopy = {
     link2Label: "Wartungsprotokoll",
     link2Path: "/de/wartungsprotokoll-auto",
     link3Label: "Wartungscheckliste",
-    link3Path: "/blog/car-maintenance-checklist",
+    link3Path: "/de/blog/auto-wartungscheckliste",
   },
   images: {
     carPageAlt:

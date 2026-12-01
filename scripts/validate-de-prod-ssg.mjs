@@ -5,6 +5,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+const DE_UNPUBLISHED_GUIDE_PATHS = [
+  "/de/blog/beste-autowartung-apps",
+  "/de/blog/best-car-maintenance-apps",
+];
+
 const DE_PRODUCT_SSG_PATHS = [
   "/de",
   "/de/autowartung-app",
@@ -23,6 +28,20 @@ const DE_PRODUCT_SSG_PATHS = [
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(root, "dist");
+const deRegistryPath = path.join(root, "src/de-poc/registry.ts");
+
+const DE_ENTRY_RE =
+  /\{\s*id:\s*"([^"]+)"[\s\S]*?path:\s*"(\/de\/blog\/[^"]+)"[\s\S]*?published:\s*(true|false)/g;
+
+function loadPublishedDeGuidePaths() {
+  const source = fs.readFileSync(deRegistryPath, "utf8");
+  const paths = [];
+  let m;
+  while ((m = DE_ENTRY_RE.exec(source)) !== null) {
+    if (m[3] === "true") paths.push(m[2]);
+  }
+  return paths;
+}
 
 function walkDeStaticIndexFiles() {
   const deRoot = path.join(distDir, "de");
@@ -55,14 +74,34 @@ function fail(msg) {
 
 const files = walkDeStaticIndexFiles();
 const pathsOnDisk = new Set(files.map(htmlPathToUrl));
+const publishedGuides = loadPublishedDeGuidePaths();
+const hubUrl = "/de/blog";
+const expectedCount = DE_PRODUCT_SSG_PATHS.length + publishedGuides.length + (publishedGuides.length ? 1 : 0);
 
 for (const p of DE_PRODUCT_SSG_PATHS) {
   if (!pathsOnDisk.has(p)) fail(`missing product ${p}/index.html`);
   else pass(`product static ${p}`);
 }
 
-if (files.length !== DE_PRODUCT_SSG_PATHS.length) {
-  fail(`expected ${DE_PRODUCT_SSG_PATHS.length} DE HTML files, found ${files.length}`);
+if (publishedGuides.length) {
+  if (!pathsOnDisk.has(hubUrl)) fail(`missing hub ${hubUrl}/index.html`);
+  else pass("hub index.html present");
+}
+
+for (const p of publishedGuides) {
+  if (!pathsOnDisk.has(p)) fail(`missing ${p}/index.html`);
+  else pass(`article static ${p}`);
+}
+
+for (const p of DE_UNPUBLISHED_GUIDE_PATHS) {
+  if (pathsOnDisk.has(p)) fail(`unpublished Best Apps must not have static HTML at ${p}`);
+  else pass(`unpublished excluded ${p}`);
+}
+
+if (files.length !== expectedCount) {
+  fail(`expected ${expectedCount} DE HTML files (13 products + ${publishedGuides.length} guides + hub), found ${files.length}`);
+} else {
+  pass(`file count ${files.length} (13 products + ${publishedGuides.length} guides + hub)`);
 }
 
 const previewNoindexMarker = 'data-seo="de-preview-noindex"';

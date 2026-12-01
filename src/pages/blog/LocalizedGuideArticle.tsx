@@ -4,13 +4,13 @@ import { ChevronDown, CheckCircle2 } from "lucide-react";
 import type { AppCardProfile, GuideContentBlock, ListItem, LocalizedGuideContent } from "../../content/guides/types";
 
 function renderStatusCell(value: string) {
-  if (value === "Oui" || value === "Yes")
+  if (value === "Oui" || value === "Yes" || value === "Ja")
     return <span className="text-[13px] font-semibold text-emerald-400">{value}</span>;
-  if (value === "Limité" || value === "Limited")
+  if (value === "Limité" || value === "Limited" || value === "Begrenzt")
     return <span className="text-[13px] font-semibold text-accent">{value}</span>;
-  if (value === "Non" || value === "No")
+  if (value === "Non" || value === "No" || value === "Nein")
     return <span className="text-[13px] text-muted/60">{value}</span>;
-  if (value === "Non confirmé" || value === "Unclear")
+  if (value === "Non confirmé" || value === "Unclear" || value === "Unklar")
     return <span className="text-[13px] italic text-muted/50">{value}</span>;
   return <span className="text-[13px] text-muted">{value}</span>;
 }
@@ -26,18 +26,32 @@ import {
 import { GuideDownloadCTA } from "./GuideDownloadCTA";
 import { usePageSeo } from "../../lib/usePageSeo";
 import { mergeFrAlternatesForSsg, resolveFrGuideInternalHref } from "../../fr-poc/frPublishing";
+import {
+  deGuideTitleForHref,
+  mergeDeAlternatesForSsg,
+  resolveDeGuideInternalHref,
+} from "../../de-poc/dePublishing";
 import { renderGuideInline } from "./guideInlineRichText";
 
 interface LocalizedGuideArticleProps {
   content: LocalizedGuideContent;
 }
 
+function resolveGuideInternalHref(href: string, articlePath: string): string {
+  if (articlePath.startsWith("/de/")) return resolveDeGuideInternalHref(href);
+  return resolveFrGuideInternalHref(href);
+}
+
 export function LocalizedGuideArticle({ content }: LocalizedGuideArticleProps) {
   const jsonLd = useMemo(() => content.seo.jsonLd, [content.seo.jsonLd]);
+  const de = content.seo.path.startsWith("/de/");
 
   const pageSeo = useMemo(
-    () => mergeFrAlternatesForSsg({ ...content.seo, jsonLd }),
-    [content.seo, jsonLd],
+    () =>
+      de
+        ? mergeDeAlternatesForSsg({ ...content.seo, jsonLd })
+        : mergeFrAlternatesForSsg({ ...content.seo, jsonLd }),
+    [content.seo, jsonLd, de],
   );
 
   usePageSeo(pageSeo);
@@ -90,6 +104,7 @@ export function LocalizedGuideArticle({ content }: LocalizedGuideArticleProps) {
             block={block}
             cta={content.cta}
             trackingSlug={content.ctaSlug}
+            articlePath={content.seo.path}
           />
         ))}
 
@@ -105,10 +120,12 @@ function GuideContentBlockView({
   block,
   cta,
   trackingSlug,
+  articlePath,
 }: {
   block: GuideContentBlock;
   cta: LocalizedGuideContent["cta"];
   trackingSlug: string;
+  articlePath: string;
 }) {
   switch (block.type) {
     case "primaryCta":
@@ -156,7 +173,7 @@ function GuideContentBlockView({
                     </p>
                     {item.link ? (
                       <Link
-                        to={resolveFrGuideInternalHref(item.link.href)}
+                        to={resolveGuideInternalHref(item.link.href, articlePath)}
                         className="text-xs text-accent font-semibold hover:text-white transition-colors mt-1 inline-block"
                       >
                         → {item.link.label}
@@ -216,17 +233,22 @@ function GuideContentBlockView({
       return (
         <p className="text-sm text-muted mb-8">
           {block.intro ? `${block.intro} ` : null}
-          {block.links.map((link, i) => (
-            <span key={link.href}>
-              {i > 0 ? " · " : null}
-              <Link
-                to={resolveFrGuideInternalHref(link.href)}
-                className="text-accent font-semibold hover:text-white transition-colors"
-              >
-                {link.label}
-              </Link>
-            </span>
-          ))}
+          {block.links.map((link, i) => {
+            const href = resolveGuideInternalHref(link.href, articlePath);
+            const label =
+              articlePath.startsWith("/de/") ? (deGuideTitleForHref(href) ?? link.label) : link.label;
+            return (
+              <span key={link.href}>
+                {i > 0 ? " · " : null}
+                <Link
+                  to={href}
+                  className="text-accent font-semibold hover:text-white transition-colors"
+                >
+                  {label}
+                </Link>
+              </span>
+            );
+          })}
         </p>
       );
     case "callout": {

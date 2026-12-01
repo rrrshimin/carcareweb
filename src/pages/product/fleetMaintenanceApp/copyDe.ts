@@ -200,7 +200,7 @@ export const fleetMaintenanceAppCopyDe: FleetMaintenanceAppCopy = {
     links: [
       { to: "/de/fuhrparkmanagement-app", label: "Fuhrparkmanagement" },
       { to: "/de/wartungshistorie-auto", label: "Wartungshistorie" },
-      { to: "/blog/how-to-track-car-maintenance", label: "Autowartung dokumentieren" },
+      { to: "/de/blog/autowartung-dokumentieren", label: "Autowartung dokumentieren" },
     ],
   },
 };

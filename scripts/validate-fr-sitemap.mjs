@@ -1,16 +1,36 @@
 /**
  * Validates dist/sitemap.xml: published FR URLs, no draft FR URLs,
- * and reciprocal xhtml:link hreflang (en, fr, x-default) on EN+FR article URLs and hubs.
+ * and reciprocal xhtml:link hreflang (en, fr, de when published, x-default)
+ * on EN+FR(+DE) article URLs and hubs.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { EN_TO_FR_BLOG_PATH } from "./data/fr-en-blog-paths.mjs";
+import { EN_TO_DE_BLOG_PATH } from "./data/en-de-blog-paths.mjs";
 
 const SITE = "https://www.carcarediary.com";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sitemapPath = path.join(root, "dist", "sitemap.xml");
 const registryPath = path.join(root, "src/fr-poc/registry.ts");
+const deRegistryPath = path.join(root, "src/de-poc/registry.ts");
+
+const DE_ENTRY_RE =
+  /\{\s*id:\s*"([^"]+)"[\s\S]*?path:\s*"(\/de\/blog\/[^"]+)"[\s\S]*?published:\s*(true|false)/g;
+
+function publishedDeByEn() {
+  if (!fs.existsSync(deRegistryPath)) return new Map();
+  const source = fs.readFileSync(deRegistryPath, "utf8");
+  const byEn = new Map();
+  let m;
+  while ((m = DE_ENTRY_RE.exec(source)) !== null) {
+    if (m[3] !== "true") continue;
+    const dePath = m[2];
+    const enPath = Object.entries(EN_TO_DE_BLOG_PATH).find(([, de]) => de === dePath)?.[0];
+    if (enPath) byEn.set(enPath, dePath);
+  }
+  return byEn;
+}
 
 const FR_TO_EN = Object.fromEntries(
   Object.entries(EN_TO_FR_BLOG_PATH).map(([en, fr]) => [fr, en]),
@@ -75,17 +95,19 @@ function hreflangMap(block) {
   return map;
 }
 
-function expectedAlternates(enUrl, frUrl) {
-  return new Map([
+function expectedAlternates(enUrl, frUrl, deUrl) {
+  const map = new Map([
     ["en", enUrl],
     ["fr", frUrl],
-    ["x-default", enUrl],
   ]);
+  if (deUrl) map.set("de", deUrl);
+  map.set("x-default", enUrl);
+  return map;
 }
 
-function alternatesMatch(block, enUrl, frUrl) {
+function alternatesMatch(block, enUrl, frUrl, deUrl) {
   const got = hreflangMap(block);
-  const exp = expectedAlternates(enUrl, frUrl);
+  const exp = expectedAlternates(enUrl, frUrl, deUrl);
   if (got.size !== exp.size) return false;
   for (const [k, v] of exp) {
     if (got.get(k) !== v) return false;
@@ -112,6 +134,7 @@ for (const b of blocks) {
 }
 
 const pairs = publishedPairs();
+const deByEn = publishedDeByEn();
 let failed = 0;
 function pass(m) {
   console.log(`PASS: ${m}`);
@@ -126,45 +149,58 @@ const expectedFrLocs = new Set(
     ? [`${SITE}/fr/blog`, ...pairs.map((p) => p.frUrl)]
     : [],
 );
+const expectedDeLocs = new Set(
+  deByEn.size > 0
+    ? [`${SITE}/de/blog`, ...[...deByEn.values()].map((p) => `${SITE}${p}`)]
+    : [],
+);
 
-for (const { enUrl, frUrl } of pairs) {
+for (const { enUrl, frUrl, enPath } of pairs) {
+  const dePath = deByEn.get(enPath);
+  const deUrl = dePath ? `${SITE}${dePath}` : undefined;
   const enBlock = blockByLoc.get(enUrl);
   const frBlock = blockByLoc.get(frUrl);
+  const deBlock = deUrl ? blockByLoc.get(deUrl) : undefined;
   if (!enBlock) fail(`missing <url> for EN ${enUrl}`);
   else pass(`has url block ${enUrl}`);
   if (!frBlock) fail(`missing <url> for FR ${frUrl}`);
   else pass(`has url block ${frUrl}`);
-  if (enBlock && !alternatesMatch(enBlock, enUrl, frUrl)) fail(`hreflang mismatch on EN ${enUrl}`);
-  else if (enBlock) pass(`hreflang triple on EN ${enUrl}`);
-  if (frBlock && !alternatesMatch(frBlock, enUrl, frUrl)) fail(`hreflang mismatch on FR ${frUrl}`);
-  else if (frBlock) pass(`hreflang triple on FR ${frUrl}`);
+  if (deUrl && !deBlock) fail(`missing <url> for DE ${deUrl}`);
+  else if (deUrl) pass(`has url block ${deUrl}`);
+  if (enBlock && !alternatesMatch(enBlock, enUrl, frUrl, deUrl)) fail(`hreflang mismatch on EN ${enUrl}`);
+  else if (enBlock) pass(`hreflang on EN ${enUrl}`);
+  if (frBlock && !alternatesMatch(frBlock, enUrl, frUrl, deUrl)) fail(`hreflang mismatch on FR ${frUrl}`);
+  else if (frBlock) pass(`hreflang on FR ${frUrl}`);
+  if (deBlock && !alternatesMatch(deBlock, enUrl, frUrl, deUrl)) fail(`hreflang mismatch on DE ${deUrl}`);
+  else if (deBlock) pass(`hreflang on DE ${deUrl}`);
 }
 
 if (pairs.length > 0) {
   const hubEn = `${SITE}/blog`;
   const hubFr = `${SITE}/fr/blog`;
-  const hubAlt = expectedAlternates(hubEn, hubFr);
+  const hubDe = deByEn.size > 0 ? `${SITE}/de/blog` : undefined;
   const bEn = blockByLoc.get(hubEn);
   const bFr = blockByLoc.get(hubFr);
-  if (!bEn) fail(`missing hub EN ${hubEn}`);
-  else {
-    const g = hreflangMap(bEn);
-    let ok = g.size === 3 && g.get("en") === hubEn && g.get("fr") === hubFr && g.get("x-default") === hubEn;
-    if (!ok) fail(`hub hreflang on ${hubEn}`);
-    else pass(`hub hreflang on ${hubEn}`);
+  const bDe = hubDe ? blockByLoc.get(hubDe) : undefined;
+  function hubOk(block, loc) {
+    if (!block) {
+      fail(`missing hub ${loc}`);
+      return;
+    }
+    if (!alternatesMatch(block, hubEn, hubFr, hubDe)) fail(`hub hreflang on ${loc}`);
+    else pass(`hub hreflang on ${loc}`);
   }
-  if (!bFr) fail(`missing hub FR ${hubFr}`);
-  else {
-    const g = hreflangMap(bFr);
-    let ok = g.size === 3 && g.get("en") === hubEn && g.get("fr") === hubFr && g.get("x-default") === hubEn;
-    if (!ok) fail(`hub hreflang on ${hubFr}`);
-    else pass(`hub hreflang on ${hubFr}`);
-  }
+  hubOk(bEn, hubEn);
+  hubOk(bFr, hubFr);
+  if (hubDe) hubOk(bDe, hubDe);
 }
 
 for (const loc of [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1])) {
   if (loc.includes("/fr/blog") && !expectedFrLocs.has(loc)) {
     fail(`unexpected FR URL in sitemap: ${loc}`);
+  }
+  if (loc.includes("/de/blog") && !expectedDeLocs.has(loc)) {
+    fail(`unexpected DE URL in sitemap: ${loc}`);
   }
 }
 

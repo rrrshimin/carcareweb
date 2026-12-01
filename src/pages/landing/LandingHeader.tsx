@@ -9,7 +9,13 @@ import {
   isFrBlogSitePath,
   isFrLocalizedMarketingPath,
 } from "../../fr-poc/frSiteChrome";
-import { DE_HOME_PATH, DE_SITE, isDeLocalizedMarketingPath } from "../../de-poc/deSiteChrome";
+import {
+  DE_BLOG_HUB_PATH,
+  DE_HOME_PATH,
+  DE_SITE,
+  isDeBlogSitePath,
+  isDeLocalizedMarketingPath,
+} from "../../de-poc/deSiteChrome";
 
 const enNavLinks = [
   { to: "#features", label: "Features", hash: true },
@@ -37,16 +43,24 @@ const frBlogNavLinks = [
   ...frMarketingNavLinks,
 ] as const;
 
+const deBlogNavLinks = [
+  { to: DE_BLOG_HUB_PATH, label: DE_SITE.header.guides, hash: false },
+  ...deMarketingNavLinks,
+] as const;
+
 export function LandingHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
   const frBlog = isFrBlogSitePath(pathname);
   const frMarketing = isFrLocalizedMarketingPath(pathname);
+  const deBlog = isDeBlogSitePath(pathname);
   const deMarketing = isDeLocalizedMarketingPath(pathname);
   const fr = frMarketing;
   const navLinks = deMarketing
-    ? deMarketingNavLinks
+    ? deBlog
+      ? deBlogNavLinks
+      : deMarketingNavLinks
     : fr
       ? frBlog
         ? frBlogNavLinks

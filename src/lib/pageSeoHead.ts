@@ -88,20 +88,35 @@ export function buildBreadcrumbJsonLd(
   options?: { locale?: "en" | "fr" | "de" },
 ) {
   const url = `${SITE_URL}${path}`;
-  const fr = options?.locale === "fr" || path.startsWith("/fr/blog/");
+  const locale = options?.locale;
+  const fr = locale === "fr" || path.startsWith("/fr/blog/");
+  const de = locale === "de" || path.startsWith("/de/blog/");
   const frMarketing = (path === "/fr" || path.startsWith("/fr/")) && !path.startsWith("/fr/blog/");
-  const homeName = fr ? "Accueil" : "Home";
-  const guidesItem = fr
-    ? frMarketing
-      ? `${SITE_URL}/fr`
-      : `${SITE_URL}/fr/blog`
-    : `${SITE_URL}/blog`;
-  const guidesName = frMarketing ? "Accueil produit" : fr ? "Guides" : "Guides";
+  const deMarketing = (path === "/de" || path.startsWith("/de/")) && !path.startsWith("/de/blog/");
+  const homeName = de ? "Startseite" : fr ? "Accueil" : "Home";
+  const guidesItem = de
+    ? deMarketing
+      ? `${SITE_URL}/de`
+      : `${SITE_URL}/de/blog`
+    : fr
+      ? frMarketing
+        ? `${SITE_URL}/fr`
+        : `${SITE_URL}/fr/blog`
+      : `${SITE_URL}/blog`;
+  const guidesName = de
+    ? deMarketing
+      ? "Produktstart"
+      : "Ratgeber"
+    : frMarketing
+      ? "Accueil produit"
+      : fr
+        ? "Guides"
+        : "Guides";
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: homeName, item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: homeName, item: de ? `${SITE_URL}/de` : SITE_URL },
       { "@type": "ListItem", position: 2, name: guidesName, item: guidesItem },
       { "@type": "ListItem", position: 3, name: breadcrumbTitle, item: url },
     ],

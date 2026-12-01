@@ -70,6 +70,10 @@ export default defineConfig({
         projectRoot,
         frPocBuild ? "src/fr-poc/frBlogRegistry.preview.ts" : "src/fr-poc/frBlogRegistry.prod.ts",
       ),
+      "@de-poc-hub-registry": path.resolve(
+        projectRoot,
+        dePocBuild ? "src/de-poc/deBlogRegistry.preview.ts" : "src/de-poc/deBlogRegistry.prod.ts",
+      ),
     },
   },
   ssr: {

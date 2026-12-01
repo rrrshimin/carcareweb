@@ -54,6 +54,8 @@ export const howCarCareDiaryWorksCopyDe: HowCarCareDiaryWorksCopy = {
     subline: "Kostenlos für iPhone und Android",
   },
   whatItIs: {
+    eyebrow: "Was es ist",
+    heading: "Was CarCare Diary ist",
     paragraphs: [
       "CarCare Diary ist eine App für Wartungseinträge und die Servicehistorie deines Autos. Auf iPhone und Android kannst du kostenlos die Wartungsarbeiten für ein Fahrzeug übersichtlich dokumentieren.",
       "Nach einem Ölwechsel, einer Bremsenreparatur oder einem Reifenwechsel erstellst du einen Eintrag mit Wartungsart, Datum, Kilometerstand und Notizen. Mit der Zeit entsteht daraus eine durchsuchbare Servicehistorie.",
@@ -65,6 +67,7 @@ export const howCarCareDiaryWorksCopyDe: HowCarCareDiaryWorksCopy = {
     eyebrow: "So funktioniert's",
     heading: "So einfach geht's",
     intro: "In sechs Schritten baust du deine digitale Wartungshistorie auf.",
+    stepLabel: "Schritt",
     items: [
       {
         number: "1",
@@ -127,7 +130,7 @@ export const howCarCareDiaryWorksCopyDe: HowCarCareDiaryWorksCopy = {
       "Alle weiteren Servicearbeiten",
     ],
     guideLink: {
-      to: "/blog/what-to-include-in-a-car-service-history",
+      to: "/de/blog/was-gehoert-in-auto-servicehistorie",
       label: "Was in die Servicehistorie gehört",
     },
   },
@@ -137,10 +140,10 @@ export const howCarCareDiaryWorksCopyDe: HowCarCareDiaryWorksCopy = {
     paragraphs: [
       "Wenn du eine Wartung erfasst, speichert CarCare Diary das Datum und den Kilometerstand. Du kannst ein Intervall festlegen, zum Beispiel einen Ölwechsel alle 8.000 km oder alle sechs Monate.",
       "Bei jeder Aktualisierung des Tachostands berechnet die App anhand deiner bisherigen Einträge und der aktuellen Laufleistung neu, wann die Wartung ansteht. Für jede Servicekategorie wird ein klarer Fälligkeitsstatus angezeigt.",
-      "Die Erinnerungen orientieren sich an deiner tatsächlich erfassten Wartungshistorie, nicht nur an pauschalen Vorgaben. Beispiel: Du protokollierst einen Ölwechsel bei 42.000 Meilen und setzt ein Intervall von 5.000 Meilen. Die nächste Wartung wird bei 47.000 Meilen als fällig angezeigt.",
+      "Die Erinnerungen orientieren sich an deiner tatsächlich erfassten Wartungshistorie, nicht nur an pauschalen Vorgaben. Beispiel: Du protokollierst einen Ölwechsel bei 42.000 km und setzt ein Intervall von 8.000 km. Die nächste Wartung wird bei 50.000 km als fällig angezeigt.",
     ],
     guideLink: {
-      to: "/blog/how-to-track-car-maintenance",
+      to: "/de/blog/autowartung-dokumentieren",
       label: "Autowartung dokumentieren",
     },
   },
@@ -155,19 +158,19 @@ export const howCarCareDiaryWorksCopyDe: HowCarCareDiaryWorksCopy = {
     links: [
       { to: "/de/wartungshistorie-auto", label: "Wartungshistorie" },
       {
-        to: "/blog/how-to-keep-car-service-records-organized",
+        to: "/de/blog/auto-serviceunterlagen-organisieren",
         label: "Wartungsunterlagen organisieren",
       },
     ],
   },
   plans: {
     eyebrow: "Tarife",
-    heading: "Free, Base und Pro",
+    heading: "Kostenlos, Base und Pro",
     intro:
       "CarCare Diary ist für ein Fahrzeug kostenlos. Mit kostenpflichtigen Tarifen kannst du weitere Fahrzeuge verwalten und zusätzliche Funktionen nutzen.",
     items: [
       {
-        name: "Free",
+        name: "Kostenlos",
         tagline: "Ein Fahrzeug, keine Kosten",
         features: [
           "1 Fahrzeug",
@@ -180,7 +183,7 @@ export const howCarCareDiaryWorksCopyDe: HowCarCareDiaryWorksCopy = {
         tagline: "Mehrere Fahrzeuge und zusätzliche Werkzeuge für Autobesitzer",
         features: [
           "Bis zu 3 Fahrzeuge",
-          "Alle Free-Funktionen",
+          "Alle Funktionen des Kostenlos-Tarifs",
           "Analyse der Fahrzeugausgaben",
           "Druckbarer QR-Code für Inserate",
         ],
@@ -189,7 +192,7 @@ export const howCarCareDiaryWorksCopyDe: HowCarCareDiaryWorksCopy = {
         name: "Pro",
         tagline: "Fahrzeuge mit umfassender Fuhrparkübersicht verwalten",
         features: [
-          "Weitere Fahrzeuge gemäß aktuellen Tarifgrenzen",
+          "Bis zu 1.000 Fahrzeuge",
           "Alle Base-Funktionen",
           "Ausgabenanalyse für den Fuhrpark",
           "Übersicht über mehrere Fahrzeuge",
@@ -211,7 +214,7 @@ export const howCarCareDiaryWorksCopyDe: HowCarCareDiaryWorksCopy = {
       { to: "/de/autowartung-app", label: "Autowartung-App" },
       { to: "/de/wartungshistorie-auto", label: "Wartungshistorie" },
       { to: "/de/wartungsprotokoll-auto", label: "Wartungsprotokoll" },
-      { to: "/blog", label: "Wartungsratgeber" },
+      { to: "/de/blog", label: "Wartungsratgeber" },
     ],
   },
 };

@@ -8,10 +8,16 @@ import {
   guideSlugFromPath,
   type GuideCtaEntry,
   type GuideCtaImage,
+  type GuideCtaKind,
 } from "../../content/guideCta";
 import { trackGuideCtaClick, type GuideCtaPlacement } from "../../lib/guideCtaTracking";
 import addLogScreenshot from "../../assets/phone_screenshot_adding_log.png";
 import { FR_BLOG_HUB_PATH, FR_SITE, isFrBlogSitePath } from "../../fr-poc/frSiteChrome";
+import {
+  DE_BLOG_HUB_PATH,
+  DE_SITE,
+  isDeBlogSitePath,
+} from "../../de-poc/deSiteChrome";
 
 const IMAGES: Record<GuideCtaImage, { src: string; alt: string }> = {
   log: { src: addLogScreenshot, alt: "CarCare Diary screen for adding a service log entry" },
@@ -33,32 +39,62 @@ interface GuideDownloadCTAProps {
 
 const EN_DOWNLOAD_BADGE = "Download for free";
 const FR_DOWNLOAD_BADGE = "Téléchargement gratuit";
+const DE_DOWNLOAD_BADGE = "Kostenlos herunterladen";
+const DE_CTA_IMAGE_ALT = "CarCare Diary: Wartungseintrag hinzufügen";
+const DE_CTA_END_SUBTITLE =
+  "Erfasse Wartungen und Kilometerstände und bewahre die Fahrzeughistorie auf dem Smartphone auf.";
+const DE_CTA_SUBTITLES: Record<GuideCtaKind, string> = {
+  interval:
+    "Erfasse jede Wartung mit Datum und Kilometerstand und lass dich an anstehende Arbeiten erinnern.",
+  replacement:
+    "Speichere Teil, Datum, Kilometerstand und Notizen zu jedem Wechsel direkt auf dem Smartphone.",
+  symptom:
+    "Halte Reparaturen, Teile, Kilometerstand und Notizen an einem Ort fest, damit die Historie beim nächsten Werkstattbesuch bereitsteht.",
+  records:
+    "Erfasse jede Wartung, halte den Kilometerstand aktuell und teile die Historie mit einem Link.",
+  checklist:
+    "Mache aus jeder Kontrolle einen Eintrag mit Datum, Kilometerstand und Notizen und lass dich an anstehende Wartungen erinnern.",
+};
 
 function isFrBlogGuidePath(pathname: string): boolean {
   return isFrBlogSitePath(pathname) && pathname !== FR_BLOG_HUB_PATH;
+}
+
+function isDeBlogGuidePath(pathname: string): boolean {
+  return isDeBlogSitePath(pathname) && pathname !== DE_BLOG_HUB_PATH;
 }
 
 /** Direct store links with per-guide click tracking. White on the blue banners. */
 function StoreButtons({
   slug,
   placement,
-  fr,
+  locale,
 }: {
   slug: string;
   placement: GuideCtaPlacement;
-  fr: boolean;
+  locale: "en" | "fr" | "de";
 }) {
   // White focus ring on blue. Stacked and full width on phones, side by side from 640px.
   const btn = "w-full sm:w-auto min-h-12 focus-visible:outline-white!";
-  const iosAria = fr
-    ? "Télécharger gratuitement CarCare Diary sur l'App Store"
-    : "Download CarCare Diary for free on the App Store";
-  const playAria = fr
-    ? "Télécharger gratuitement CarCare Diary sur Google Play"
-    : "Download CarCare Diary for free on Google Play";
+  const fr = locale === "fr";
+  const de = locale === "de";
+  const iosAria = de
+    ? DE_SITE.store.appStoreAria
+    : fr
+      ? "Télécharger gratuitement CarCare Diary sur l'App Store"
+      : "Download CarCare Diary for free on the App Store";
+  const playAria = de
+    ? DE_SITE.store.playAria
+    : fr
+      ? "Télécharger gratuitement CarCare Diary sur Google Play"
+      : "Download CarCare Diary for free on Google Play";
   // FR official badge kicker text (Apple fr-FR: "Disponible sur l'" / Google fr-FR: "Disponible sur")
-  const iosKicker = fr ? "Disponible sur l'" : undefined;
-  const playKicker = fr ? "Disponible sur" : undefined;
+  const iosKicker = de
+    ? DE_SITE.store.appStoreKicker
+    : fr
+      ? "Disponible sur l'"
+      : undefined;
+  const playKicker = de ? DE_SITE.store.playKicker : fr ? "Disponible sur" : undefined;
   return (
     <div className="flex flex-col sm:flex-row gap-3">
       <AppStoreButton
@@ -90,8 +126,15 @@ export function GuideDownloadCTA({
   const isFooter = variant === "footer";
   const headingId = `guide-cta-${isFooter ? "end" : "main"}`;
   const frGuide = isFrBlogSitePath(pathname);
+  const deGuide = isDeBlogSitePath(pathname);
   const frArticle = isFrBlogGuidePath(pathname);
-  const downloadBadge = frGuide ? FR_DOWNLOAD_BADGE : EN_DOWNLOAD_BADGE;
+  const deArticle = isDeBlogGuidePath(pathname);
+  const locale = deGuide ? "de" : frGuide ? "fr" : "en";
+  const downloadBadge = deGuide
+    ? DE_DOWNLOAD_BADGE
+    : frGuide
+      ? FR_DOWNLOAD_BADGE
+      : EN_DOWNLOAD_BADGE;
 
   if (isFooter) {
     return (
@@ -113,20 +156,25 @@ export function GuideDownloadCTA({
                   {entry.endHeadline}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/85">
-                  {entry.endSubtitle ?? GUIDE_CTA_END_SUBTITLE}
+                  {entry.endSubtitle ??
+                    (deGuide ? DE_CTA_END_SUBTITLE : GUIDE_CTA_END_SUBTITLE)}
                 </p>
               </div>
               <div className="md:shrink-0 md:w-[22rem]">
-                <StoreButtons slug={slug} placement="secondary" fr={frGuide} />
+                <StoreButtons slug={slug} placement="secondary" locale={locale} />
               </div>
             </div>
           </aside>
           <div className="mt-6 text-center">
             <Link
-              to={frArticle ? FR_BLOG_HUB_PATH : "/blog"}
+              to={deArticle ? DE_BLOG_HUB_PATH : frArticle ? FR_BLOG_HUB_PATH : "/blog"}
               className="text-sm text-accent font-semibold hover:text-white transition-colors"
             >
-              {frArticle ? FR_SITE.backToGuides : "Back to Guides"}
+              {deArticle
+                ? DE_SITE.backToGuides
+                : frArticle
+                  ? FR_SITE.backToGuides
+                  : "Back to Guides"}
             </Link>
           </div>
         </div>
@@ -135,7 +183,8 @@ export function GuideDownloadCTA({
   }
 
   const image = entry.image ? IMAGES[entry.image] : undefined;
-  const imageAlt = entry.imageAlt ?? (image?.alt ?? "");
+  const imageAlt =
+    entry.imageAlt ?? (deGuide ? DE_CTA_IMAGE_ALT : (image?.alt ?? ""));
   const banner = (
     <aside
       aria-labelledby={headingId}
@@ -157,10 +206,11 @@ export function GuideDownloadCTA({
             {entry.headline}
           </p>
           <p className="mt-2 mb-5 max-w-[34rem] text-sm md:text-[1rem] leading-relaxed text-white">
-            {entry.subtitle ?? GUIDE_CTA_SUBTITLES[entry.kind]}
+            {entry.subtitle ??
+              (deGuide ? DE_CTA_SUBTITLES[entry.kind] : GUIDE_CTA_SUBTITLES[entry.kind])}
           </p>
           <div className="sm:max-w-[22rem]">
-            <StoreButtons slug={slug} placement="primary" fr={frGuide} />
+            <StoreButtons slug={slug} placement="primary" locale={locale} />
           </div>
         </div>
         {image && (

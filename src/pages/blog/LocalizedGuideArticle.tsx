@@ -4,13 +4,13 @@ import { ChevronDown, CheckCircle2 } from "lucide-react";
 import type { AppCardProfile, GuideContentBlock, ListItem, LocalizedGuideContent } from "../../content/guides/types";
 
 function renderStatusCell(value: string) {
-  if (value === "Oui" || value === "Yes" || value === "Ja")
+  if (value === "Oui" || value === "Yes" || value === "Ja" || value === "Sí")
     return <span className="text-[13px] font-semibold text-emerald-400">{value}</span>;
-  if (value === "Limité" || value === "Limited" || value === "Begrenzt")
+  if (value === "Limité" || value === "Limited" || value === "Begrenzt" || value === "Limitado")
     return <span className="text-[13px] font-semibold text-accent">{value}</span>;
   if (value === "Non" || value === "No" || value === "Nein")
     return <span className="text-[13px] text-muted/60">{value}</span>;
-  if (value === "Non confirmé" || value === "Unclear" || value === "Unklar")
+  if (value === "Non confirmé" || value === "Unclear" || value === "Unklar" || value === "No confirmado")
     return <span className="text-[13px] italic text-muted/50">{value}</span>;
   return <span className="text-[13px] text-muted">{value}</span>;
 }
@@ -31,6 +31,11 @@ import {
   mergeDeAlternatesForSsg,
   resolveDeGuideInternalHref,
 } from "../../de-poc/dePublishing";
+import {
+  esGuideTitleForHref,
+  mergeEsAlternatesForSsg,
+  resolveEsGuideInternalHref,
+} from "../../es-poc/esPublishing";
 import { renderGuideInline } from "./guideInlineRichText";
 
 interface LocalizedGuideArticleProps {
@@ -38,6 +43,7 @@ interface LocalizedGuideArticleProps {
 }
 
 function resolveGuideInternalHref(href: string, articlePath: string): string {
+  if (articlePath.startsWith("/es/")) return resolveEsGuideInternalHref(href);
   if (articlePath.startsWith("/de/")) return resolveDeGuideInternalHref(href);
   return resolveFrGuideInternalHref(href);
 }
@@ -45,13 +51,16 @@ function resolveGuideInternalHref(href: string, articlePath: string): string {
 export function LocalizedGuideArticle({ content }: LocalizedGuideArticleProps) {
   const jsonLd = useMemo(() => content.seo.jsonLd, [content.seo.jsonLd]);
   const de = content.seo.path.startsWith("/de/");
+  const es = content.seo.path.startsWith("/es/");
 
   const pageSeo = useMemo(
     () =>
-      de
-        ? mergeDeAlternatesForSsg({ ...content.seo, jsonLd })
-        : mergeFrAlternatesForSsg({ ...content.seo, jsonLd }),
-    [content.seo, jsonLd, de],
+      es
+        ? mergeEsAlternatesForSsg({ ...content.seo, jsonLd })
+        : de
+          ? mergeDeAlternatesForSsg({ ...content.seo, jsonLd })
+          : mergeFrAlternatesForSsg({ ...content.seo, jsonLd }),
+    [content.seo, jsonLd, de, es],
   );
 
   usePageSeo(pageSeo);
@@ -235,8 +244,11 @@ function GuideContentBlockView({
           {block.intro ? `${block.intro} ` : null}
           {block.links.map((link, i) => {
             const href = resolveGuideInternalHref(link.href, articlePath);
-            const label =
-              articlePath.startsWith("/de/") ? (deGuideTitleForHref(href) ?? link.label) : link.label;
+            const label = articlePath.startsWith("/es/")
+              ? (esGuideTitleForHref(href) ?? link.label)
+              : articlePath.startsWith("/de/")
+                ? (deGuideTitleForHref(href) ?? link.label)
+                : link.label;
             return (
               <span key={link.href}>
                 {i > 0 ? " · " : null}

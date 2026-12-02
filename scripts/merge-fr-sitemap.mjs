@@ -1,8 +1,6 @@
 /**
- * After `vite build`, merges published FR URLs into dist/sitemap.xml and adds
- * reciprocal xhtml:link hreflang (en, fr, de, x-default) on EN+FR+DE product URLs;
- * blog pairs remain en, fr, x-default. Inserts published FR/DE marketing URLs.
- * published pairs. Reuses EN_TO_FR map + registry publish state (incl. FR_PROD_ROUTE_FIXTURE).
+ * After `vite build`, merges published FR/DE/ES URLs into dist/sitemap.xml and adds
+ * reciprocal xhtml:link hreflang (en, fr, de, es, x-default) on matching marketing URLs.
  *
  * x-default → EN URL (matches usePageSeo / mergeFrAlternatesForSsg).
  */
@@ -13,11 +11,14 @@ import { EN_TO_FR_BLOG_PATH } from "./data/fr-en-blog-paths.mjs";
 import { EN_TO_FR_PRODUCT_PATH } from "./data/fr-en-product-paths.mjs";
 import { EN_TO_DE_PRODUCT_PATH } from "./data/en-de-product-paths.mjs";
 import { EN_TO_DE_BLOG_PATH } from "./data/en-de-blog-paths.mjs";
+import { EN_TO_ES_PRODUCT_PATH } from "./data/en-es-product-paths.mjs";
+import { EN_TO_ES_BLOG_PATH } from "./data/en-es-blog-paths.mjs";
 
 const SITE = "https://www.carcarediary.com";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const registryPath = path.join(root, "src/fr-poc/registry.ts");
 const deRegistryPath = path.join(root, "src/de-poc/registry.ts");
+const esRegistryPath = path.join(root, "src/es-poc/registry.ts");
 const distSitemap = path.join(root, "dist", "sitemap.xml");
 const publicSitemap = path.join(root, "public", "sitemap.xml");
 
@@ -30,6 +31,9 @@ const ENTRY_RE =
 
 const DE_ENTRY_RE =
   /\{\s*id:\s*"([^"]+)"[\s\S]*?path:\s*"(\/de\/blog\/[^"]+)"[\s\S]*?published:\s*(true|false)/g;
+
+const ES_ENTRY_RE =
+  /\{\s*id:\s*"([^"]+)"[\s\S]*?path:\s*"(\/es\/blog\/[^"]+)"[\s\S]*?published:\s*(true|false)/g;
 
 function loadFixtureMap() {
   const raw = process.env.FR_PROD_ROUTE_FIXTURE;
@@ -74,7 +78,22 @@ function getPublishedDeBlogByEn() {
   return byEn;
 }
 
-function alternatesForPair(enPath, frPath, dePath) {
+function getPublishedEsBlogByEn() {
+  if (!fs.existsSync(esRegistryPath)) return new Map();
+  const source = fs.readFileSync(esRegistryPath, "utf8");
+  const byEn = new Map();
+  let m;
+  while ((m = ES_ENTRY_RE.exec(source)) !== null) {
+    const esPath = m[2];
+    const pub = m[3] === "true";
+    if (!pub) continue;
+    const enPath = Object.entries(EN_TO_ES_BLOG_PATH).find(([, es]) => es === esPath)?.[0];
+    if (enPath) byEn.set(enPath, esPath);
+  }
+  return byEn;
+}
+
+function alternatesForPair(enPath, frPath, dePath, esPath) {
   const enUrl = `${SITE}${enPath}`;
   const frUrl = `${SITE}${frPath}`;
   const lines = [
@@ -84,23 +103,26 @@ function alternatesForPair(enPath, frPath, dePath) {
   if (dePath) {
     lines.push(`    <xhtml:link rel="alternate" hreflang="de" href="${SITE}${dePath}" />`);
   }
+  if (esPath) {
+    lines.push(`    <xhtml:link rel="alternate" hreflang="es" href="${SITE}${esPath}" />`);
+  }
   lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />`);
   return lines.join("\n");
 }
 
-function alternatesForProductTriple(enPath, frPath, dePath) {
+function alternatesForProductTriple(enPath, frPath, dePath, esPath) {
   const enUrl = `${SITE}${enPath}`;
-  const frUrl = `${SITE}${frPath}`;
-  const deUrl = `${SITE}${dePath}`;
-  return [
+  const lines = [
     `    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />`,
-    `    <xhtml:link rel="alternate" hreflang="fr" href="${frUrl}" />`,
-    `    <xhtml:link rel="alternate" hreflang="de" href="${deUrl}" />`,
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />`,
-  ].join("\n");
+    `    <xhtml:link rel="alternate" hreflang="fr" href="${SITE}${frPath}" />`,
+  ];
+  if (dePath) lines.push(`    <xhtml:link rel="alternate" hreflang="de" href="${SITE}${dePath}" />`);
+  if (esPath) lines.push(`    <xhtml:link rel="alternate" hreflang="es" href="${SITE}${esPath}" />`);
+  lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />`);
+  return lines.join("\n");
 }
 
-function alternatesForHub(includeDe) {
+function alternatesForHub(includeDe, includeEs) {
   const enUrl = `${SITE}/blog`;
   const frUrl = `${SITE}/fr/blog`;
   const lines = [
@@ -109,6 +131,9 @@ function alternatesForHub(includeDe) {
   ];
   if (includeDe) {
     lines.push(`    <xhtml:link rel="alternate" hreflang="de" href="${SITE}/de/blog" />`);
+  }
+  if (includeEs) {
+    lines.push(`    <xhtml:link rel="alternate" hreflang="es" href="${SITE}/es/blog" />`);
   }
   lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />`);
   return lines.join("\n");
@@ -132,19 +157,13 @@ function injectAlternatesAfterLoc(xml, fullLoc, alternateBlock) {
   const urlEnd = xml.indexOf("</url>", idx);
   if (urlEnd === -1) return { xml, changed: false };
   const block = xml.slice(idx, urlEnd);
-  const deHref = alternateBlock.match(/hreflang="de"\s+href="([^"]+)"/);
-  if (deHref && block.includes(deHref[1])) return { xml, changed: false };
-  const frHref = alternateBlock.match(/hreflang="fr"\s+href="([^"]+)"/);
-  if (frHref && block.includes(frHref[1]) && !deHref) return { xml, changed: false };
-  if (deHref && /hreflang="fr"/.test(block) && !block.includes(deHref[1])) {
-    const withoutAlt = block.replace(/\n\s*<xhtml:link[^>]*\/?>\s*/g, "\n");
-    const rebuilt = `${locTag}${withoutAlt.slice(locTag.length)}`;
-    const nextBlock = `${locTag}\n${alternateBlock}${withoutAlt.slice(locTag.length)}`;
-    const next = `${xml.slice(0, idx)}${nextBlock}${xml.slice(urlEnd)}`;
-    return { xml: next, changed: true };
+  const wantedHrefs = [...alternateBlock.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  if (wantedHrefs.length && wantedHrefs.every((h) => block.includes(h))) {
+    return { xml, changed: false };
   }
-  const insertAt = idx + locTag.length;
-  const next = `${xml.slice(0, insertAt)}\n${alternateBlock}\n${xml.slice(insertAt)}`;
+  const withoutAlt = block.replace(/\n\s*<xhtml:link[^>]*\/?>\s*/g, "\n");
+  const nextBlock = `${locTag}\n${alternateBlock}${withoutAlt.slice(locTag.length)}`;
+  const next = `${xml.slice(0, idx)}${nextBlock}${xml.slice(urlEnd)}`;
   return { xml: next, changed: true };
 }
 
@@ -163,15 +182,18 @@ const frUrlEntry = localizedUrlEntry;
 
 let xml = fs.readFileSync(publicSitemap, "utf8");
 const deBlogByEn = getPublishedDeBlogByEn();
+const esBlogByEn = getPublishedEsBlogByEn();
 const pairs = getPublishedEnFrPairs().map((p) => ({
   ...p,
   dePath: deBlogByEn.get(p.enPath),
+  esPath: esBlogByEn.get(p.enPath),
 }));
 const productTriplets = Object.entries(EN_TO_FR_PRODUCT_PATH)
   .map(([enPath, frPath]) => ({
     enPath,
     frPath,
     dePath: EN_TO_DE_PRODUCT_PATH[enPath],
+    esPath: EN_TO_ES_PRODUCT_PATH[enPath],
   }))
   .filter((t) => t.dePath)
   .sort((a, b) => a.frPath.localeCompare(b.frPath));
@@ -185,7 +207,7 @@ if (pairs.length === 0 && productTriplets.length === 0) {
 }
 
 xml = ensureUrlsetXhtmlNs(xml);
-const hubAlt = alternatesForHub(deBlogByEn.size > 0);
+const hubAlt = alternatesForHub(deBlogByEn.size > 0, esBlogByEn.size > 0);
 
 function allLocs(s) {
   return new Set([...s.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]));
@@ -194,24 +216,24 @@ function allLocs(s) {
 let r = injectAlternatesAfterLoc(xml, `${SITE}/blog`, hubAlt);
 xml = r.xml;
 
-for (const { enPath, frPath, dePath } of pairs) {
-  const pairAlt = alternatesForPair(enPath, frPath, dePath);
+for (const { enPath, frPath, dePath, esPath } of pairs) {
+  const pairAlt = alternatesForPair(enPath, frPath, dePath, esPath);
   r = injectAlternatesAfterLoc(xml, `${SITE}${enPath}`, pairAlt);
   xml = r.xml;
   r = injectAlternatesAfterLoc(xml, `${SITE}${frPath}`, pairAlt);
   xml = r.xml;
 }
 
-for (const { enPath, frPath, dePath } of productTriplets) {
-  const pairAlt = alternatesForProductTriple(enPath, frPath, dePath);
+for (const { enPath, frPath, dePath, esPath } of productTriplets) {
+  const pairAlt = alternatesForProductTriple(enPath, frPath, dePath, esPath);
   r = injectAlternatesAfterLoc(xml, `${SITE}${enPath}`, pairAlt);
   xml = r.xml;
 }
 
 let locs = allLocs(xml);
 
-for (const { enPath, frPath, dePath } of pairs) {
-  const pairAlt = alternatesForPair(enPath, frPath, dePath);
+for (const { enPath, frPath, dePath, esPath } of pairs) {
+  const pairAlt = alternatesForPair(enPath, frPath, dePath, esPath);
   const frFull = `${SITE}${frPath}`;
   if (!locs.has(frFull)) {
     xml = xml.replace("</urlset>", `${frUrlEntry(frPath, lastmod, pairAlt)}\n</urlset>`);
@@ -226,16 +248,30 @@ for (const { enPath, frPath, dePath } of pairs) {
     r = injectAlternatesAfterLoc(xml, deFull, pairAlt);
     xml = r.xml;
   }
+  if (esPath) {
+    const esFull = `${SITE}${esPath}`;
+    if (!locs.has(esFull)) {
+      xml = xml.replace("</urlset>", `${localizedUrlEntry(esPath, lastmod, pairAlt)}\n</urlset>`);
+      locs = allLocs(xml);
+    }
+    r = injectAlternatesAfterLoc(xml, esFull, pairAlt);
+    xml = r.xml;
+  }
 }
 
 const frHubFull = `${SITE}/fr/blog`;
 const deHubFull = `${SITE}/de/blog`;
+const esHubFull = `${SITE}/es/blog`;
 if (!locs.has(frHubFull)) {
   xml = xml.replace("</urlset>", `${frUrlEntry("/fr/blog", lastmod, hubAlt)}\n</urlset>`);
   locs = allLocs(xml);
 }
 if (deBlogByEn.size > 0 && !locs.has(deHubFull)) {
   xml = xml.replace("</urlset>", `${localizedUrlEntry("/de/blog", lastmod, hubAlt)}\n</urlset>`);
+  locs = allLocs(xml);
+}
+if (esBlogByEn.size > 0 && !locs.has(esHubFull)) {
+  xml = xml.replace("</urlset>", `${localizedUrlEntry("/es/blog", lastmod, hubAlt)}\n</urlset>`);
   locs = allLocs(xml);
 }
 if (pairs.length > 0) {
@@ -246,9 +282,13 @@ if (deBlogByEn.size > 0) {
   r = injectAlternatesAfterLoc(xml, deHubFull, hubAlt);
   xml = r.xml;
 }
+if (esBlogByEn.size > 0) {
+  r = injectAlternatesAfterLoc(xml, esHubFull, hubAlt);
+  xml = r.xml;
+}
 
-for (const { enPath, frPath, dePath } of productTriplets) {
-  const pairAlt = alternatesForProductTriple(enPath, frPath, dePath);
+for (const { enPath, frPath, dePath, esPath } of productTriplets) {
+  const pairAlt = alternatesForProductTriple(enPath, frPath, dePath, esPath);
   const frFull = `${SITE}${frPath}`;
   if (!locs.has(frFull)) {
     xml = xml.replace("</urlset>", `${frUrlEntry(frPath, lastmod, pairAlt)}\n</urlset>`);
@@ -259,11 +299,19 @@ for (const { enPath, frPath, dePath } of productTriplets) {
     xml = xml.replace("</urlset>", `${localizedUrlEntry(dePath, lastmod, pairAlt)}\n</urlset>`);
     locs = allLocs(xml);
   }
+  if (esPath) {
+    const esFull = `${SITE}${esPath}`;
+    if (!locs.has(esFull)) {
+      xml = xml.replace("</urlset>", `${localizedUrlEntry(esPath, lastmod, pairAlt)}\n</urlset>`);
+      locs = allLocs(xml);
+    }
+  }
 }
 
 const frHomeFull = `${SITE}/fr`;
 const deHomeFull = `${SITE}/de`;
-const homeAlt = alternatesForProductTriple("/", "/fr", "/de");
+const esHomeFull = `${SITE}/es`;
+const homeAlt = alternatesForProductTriple("/", "/fr", "/de", "/es");
 if (!locs.has(frHomeFull)) {
   xml = xml.replace("</urlset>", `${frUrlEntry("/fr", lastmod, homeAlt)}\n</urlset>`);
   locs = allLocs(xml);
@@ -272,9 +320,15 @@ if (!locs.has(deHomeFull)) {
   xml = xml.replace("</urlset>", `${localizedUrlEntry("/de", lastmod, homeAlt)}\n</urlset>`);
   locs = allLocs(xml);
 }
+if (!locs.has(esHomeFull)) {
+  xml = xml.replace("</urlset>", `${localizedUrlEntry("/es", lastmod, homeAlt)}\n</urlset>`);
+  locs = allLocs(xml);
+}
 r = injectAlternatesAfterLoc(xml, frHomeFull, homeAlt);
 xml = r.xml;
 r = injectAlternatesAfterLoc(xml, deHomeFull, homeAlt);
+xml = r.xml;
+r = injectAlternatesAfterLoc(xml, esHomeFull, homeAlt);
 xml = r.xml;
 r = injectAlternatesAfterLoc(xml, `${SITE}/`, homeAlt);
 xml = r.xml;
@@ -282,5 +336,5 @@ xml = r.xml;
 fs.mkdirSync(path.dirname(distSitemap), { recursive: true });
 fs.writeFileSync(distSitemap, xml, "utf8");
 console.log(
-  `merge-fr-sitemap: ${pairs.length} blog + ${deBlogByEn.size} DE blog + ${productTriplets.length} product triplet(s) (en/fr/de) — wrote dist/sitemap.xml`,
+  `merge-fr-sitemap: ${pairs.length} blog + ${deBlogByEn.size} DE blog + ${esBlogByEn.size} ES blog + ${productTriplets.length} product set(s) (en/fr/de/es) — wrote dist/sitemap.xml`,
 );

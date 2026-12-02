@@ -16,6 +16,13 @@ import {
   isDeBlogSitePath,
   isDeLocalizedMarketingPath,
 } from "../../de-poc/deSiteChrome";
+import {
+  ES_BLOG_HUB_PATH,
+  ES_HOME_PATH,
+  ES_SITE,
+  isEsBlogSitePath,
+  isEsLocalizedMarketingPath,
+} from "../../es-poc/esSiteChrome";
 
 const enNavLinks = [
   { to: "#features", label: "Features", hash: true },
@@ -38,6 +45,18 @@ const deMarketingNavLinks = [
   { to: "/de/fuhrparkmanagement-app", label: DE_SITE.header.forBusiness, hash: false },
 ] as const;
 
+const esMarketingNavLinks = [
+  { to: "#features", label: ES_SITE.header.features, hash: true },
+  { to: "#how-it-works", label: ES_SITE.header.howItWorks, hash: true },
+  { to: "#faq", label: ES_SITE.header.faq, hash: true },
+  { to: "/es/gestion-mantenimiento-flotas", label: ES_SITE.header.forBusiness, hash: false },
+] as const;
+
+const esBlogNavLinks = [
+  { to: ES_BLOG_HUB_PATH, label: ES_SITE.header.guides, hash: false },
+  ...esMarketingNavLinks,
+] as const;
+
 const frBlogNavLinks = [
   { to: FR_BLOG_HUB_PATH, label: FR_SITE.header.guides, hash: false },
   ...frMarketingNavLinks,
@@ -56,8 +75,14 @@ export function LandingHeader() {
   const frMarketing = isFrLocalizedMarketingPath(pathname);
   const deBlog = isDeBlogSitePath(pathname);
   const deMarketing = isDeLocalizedMarketingPath(pathname);
+  const esMarketing = isEsLocalizedMarketingPath(pathname);
+  const esBlog = isEsBlogSitePath(pathname);
   const fr = frMarketing;
-  const navLinks = deMarketing
+  const navLinks = esMarketing
+    ? esBlog
+      ? esBlogNavLinks
+      : esMarketingNavLinks
+    : deMarketing
     ? deBlog
       ? deBlogNavLinks
       : deMarketingNavLinks
@@ -66,7 +91,9 @@ export function LandingHeader() {
         ? frBlogNavLinks
         : frMarketingNavLinks
       : enNavLinks;
-  const downloadLabel = deMarketing
+  const downloadLabel = esMarketing
+    ? ES_SITE.header.downloadApp
+    : deMarketing
     ? DE_SITE.header.downloadApp
     : fr
       ? FR_SITE.header.downloadApp
@@ -90,11 +117,13 @@ export function LandingHeader() {
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
       setMenuOpen(false);
+    } else if (esMarketing && pathname !== ES_HOME_PATH) {
+      window.location.href = `${ES_HOME_PATH}${hash}`;
     } else if (deMarketing && pathname !== DE_HOME_PATH) {
       window.location.href = `${DE_HOME_PATH}${hash}`;
     } else if (frMarketing && pathname !== FR_HOME_PATH) {
       window.location.href = `${FR_HOME_PATH}${hash}`;
-    } else if (!frMarketing && !deMarketing && pathname !== "/") {
+    } else if (!frMarketing && !deMarketing && !esMarketing && pathname !== "/") {
       window.location.href = "/" + hash;
     }
   };
@@ -151,12 +180,16 @@ export function LandingHeader() {
             className="md:hidden flex items-center justify-center w-10 h-10 rounded text-white transition-colors cursor-pointer"
             aria-label={
               menuOpen
-                ? deMarketing
+                ? esMarketing
+                  ? ES_SITE.header.closeMenu
+                  : deMarketing
                   ? DE_SITE.header.closeMenu
                   : fr
                     ? FR_SITE.header.closeMenu
                     : "Close menu"
-                : deMarketing
+                : esMarketing
+                  ? ES_SITE.header.openMenu
+                  : deMarketing
                   ? DE_SITE.header.openMenu
                   : fr
                     ? FR_SITE.header.openMenu

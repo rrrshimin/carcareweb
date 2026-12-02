@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import logoSrc from "../assets/logo.png";
 import { FR_SITE, isFrLocalizedMarketingPath } from "../fr-poc/frSiteChrome";
 import { DE_SITE, isDeLocalizedMarketingPath } from "../de-poc/deSiteChrome";
+import { ES_SITE, isEsLocalizedMarketingPath } from "../es-poc/esSiteChrome";
 
 const DISMISS_KEY = "ccd_mobile_banner_dismissed_at";
 const DISMISS_COOLDOWN_MS = 1000 * 60 * 60 * 24 * 7;
@@ -44,8 +45,9 @@ const FLEET_LOCALE_PATHS = new Set(["/fleet-us", "/fleet-uk", "/fleet-fr"]);
 
 export function MobileAppBanner() {
   const { pathname } = useLocation();
-  const de = isDeLocalizedMarketingPath(pathname);
-  const fr = !de && isFrLocalizedMarketingPath(pathname);
+  const es = isEsLocalizedMarketingPath(pathname);
+  const de = !es && isDeLocalizedMarketingPath(pathname);
+  const fr = !es && !de && isFrLocalizedMarketingPath(pathname);
   const [platform, setPlatform] = useState<Platform>(null);
   const [show, setShow] = useState(false);
   const bannerRef = useRef<HTMLDivElement>(null);
@@ -108,7 +110,9 @@ export function MobileAppBanner() {
       className="fixed inset-x-0 top-0 z-[100] border-b border-gray-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 md:hidden"
       role="complementary"
       aria-label={
-        de
+        es
+          ? ES_SITE.mobileBanner.title
+          : de
           ? DE_SITE.mobileBanner.title
           : fr
             ? FR_SITE.mobileBanner.ariaLabel
@@ -119,7 +123,15 @@ export function MobileAppBanner() {
         <button
           type="button"
           onClick={dismiss}
-          aria-label={de ? DE_SITE.mobileBanner.dismiss : fr ? FR_SITE.mobileBanner.dismiss : "Dismiss"}
+          aria-label={
+            es
+              ? ES_SITE.mobileBanner.dismiss
+              : de
+                ? DE_SITE.mobileBanner.dismiss
+                : fr
+                  ? FR_SITE.mobileBanner.dismiss
+                  : "Dismiss"
+          }
           className="-ml-1 flex h-8 w-8 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 active:bg-gray-200"
         >
           <X className="h-4 w-4" />
@@ -136,7 +148,11 @@ export function MobileAppBanner() {
             CarCare Diary
           </p>
           <p className="truncate text-[11px] leading-tight text-gray-500">
-            {de
+            {es
+              ? platform === "ios"
+                ? ES_SITE.mobileBanner.freeOnAppStore
+                : ES_SITE.mobileBanner.freeOnPlay
+              : de
               ? platform === "ios"
                 ? DE_SITE.mobileBanner.freeOnAppStore
                 : DE_SITE.mobileBanner.freeOnPlay
@@ -152,7 +168,7 @@ export function MobileAppBanner() {
           rel="noopener noreferrer"
           className="shrink-0 rounded-full bg-blue-600 px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-blue-700 active:bg-blue-800"
         >
-          {de ? DE_SITE.mobileBanner.get : fr ? FR_SITE.mobileBanner.get : "Get"}
+          {es ? ES_SITE.mobileBanner.get : de ? DE_SITE.mobileBanner.get : fr ? FR_SITE.mobileBanner.get : "Get"}
         </a>
       </div>
     </div>

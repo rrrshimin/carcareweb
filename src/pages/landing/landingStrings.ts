@@ -15,7 +15,7 @@ import {
   Gauge,
 } from "lucide-react";
 
-export type LandingLocale = "en" | "fr" | "de";
+export type LandingLocale = "en" | "fr" | "de" | "es";
 
 export type LandingFaqItem = { question: string; answer: string };
 
@@ -813,6 +813,238 @@ export const landingStrings: Record<LandingLocale, LandingStrings> = {
       link1: { label: "Autowartung-App", to: "/de/autowartung-app" },
       link2: { label: "Wartungshistorie", to: "/de/wartungshistorie-auto" },
       link3: { label: "Wartungsprotokoll", to: "/de/wartungsprotokoll-auto" },
+    },
+  },
+  es: {
+    seoJsonLd: {
+      softwareAppDescription:
+        "Aplicación para registrar el mantenimiento del vehículo, controlar el kilometraje, recibir recordatorios y compartir el historial de revisiones.",
+    },
+    hero: {
+      eyebrow: "App de mantenimiento del coche",
+      titleLine: "Controla el mantenimiento y las revisiones de tu coche",
+      titleAccent: "desde una sola app",
+      body:
+        "CarCare Diary es una app gratuita para iPhone y Android que te ayuda a registrar cada revisión, llevar al día el kilometraje, recibir avisos de mantenimiento y compartir el historial de tu vehículo.",
+      subline: "Gratis para iPhone y Android",
+      heroImageAlt:
+        "App CarCare Diary con registro de mantenimiento y seguimiento del kilometraje del coche",
+    },
+    trustBar: {
+      signals: [
+        { icon: trustIcons[0], text: "Para iPhone y Android" },
+        { icon: trustIcons[1], text: "Registro completo de mantenimiento" },
+        { icon: trustIcons[2], text: "Recordatorios inteligentes" },
+        { icon: trustIcons[3], text: "Historial para compartir" },
+        { icon: trustIcons[4], text: "Gestión de varios vehículos" },
+      ],
+    },
+    features: {
+      eyebrow: "Funciones",
+      headingLine: "Todo lo que necesitas para",
+      headingAccent: "controlar el mantenimiento del coche",
+      intro:
+        "Un registro de revisiones con recordatorios, kilometraje e historial para compartir. Pensado para quienes quieren cuidar su vehículo sin complicaciones.",
+      items: [
+        {
+          icon: Wrench,
+          title: "Registro de mantenimiento",
+          description:
+            "Anota cambios de aceite, trabajos de frenos, sustituciones de filtros y cualquier otra intervención. Cada entrada incluye fecha, kilometraje y notas.",
+        },
+        {
+          icon: Bell,
+          title: "Recordatorios de revisión",
+          description:
+            "Consulta qué trabajos están próximos a vencer. Los avisos se calculan a partir de tus registros, el kilometraje actual y los intervalos configurados.",
+        },
+        {
+          icon: Gauge,
+          title: "Control del kilometraje",
+          description:
+            "Actualiza el cuentakilómetros para mantener al día los intervalos y avisos de mantenimiento conforme utilizas el coche.",
+        },
+        {
+          icon: Car,
+          title: "Ficha del vehículo",
+          description:
+            "Guarda marca, modelo, año, tipo de combustible y foto en un solo lugar.",
+        },
+        {
+          icon: History,
+          title: "Historial de mantenimiento",
+          description:
+            "Reúne las revisiones realizadas en un historial ordenado. Filtra por categoría y consulta los trabajos anteriores cuando quieras.",
+        },
+        {
+          icon: Share2,
+          title: "Historial para compartir",
+          description:
+            "Genera un enlace público al historial de mantenimiento registrado. Útil al vender el coche o visitar un taller.",
+        },
+      ],
+      footerPrefix: "¿Quieres saber más?",
+      linkTracker: "Descubre cómo funciona la app de mantenimiento",
+      linkGuides: "Consulta las guías de mantenimiento",
+    },
+    appShowcase: {
+      eyebrow: "Por dentro de la app",
+      headingLine: "El diario de mantenimiento de tu coche,",
+      headingAccent: "siempre al día",
+      intro:
+        "Revisiones, avisos e información del vehículo en una vista clara, diseñada para que organizar el mantenimiento sea fácil.",
+      rows: [
+        {
+          title: "Comprueba qué mantenimiento toca",
+          description:
+            "Consulta de un vistazo el estado del vehículo: próximas revisiones, kilometraje actual, resumen de gastos y categorías de mantenimiento.",
+          alt: "Panel de CarCare Diary con estado de mantenimiento, kilometraje y categorías de servicio",
+        },
+        {
+          title: "No te olvides de la próxima revisión",
+          description:
+            "Los indicadores de colores muestran qué tareas se acercan y cuáles ya están vencidas. Mantén al día cambios de aceite, filtros e inspecciones.",
+          alt: "Recordatorios de CarCare Diary con tareas próximas y vencidas",
+        },
+        {
+          title: "Entiende cuánto cuesta mantener tu coche",
+          description:
+            "Revisa los gastos mes a mes, compara categorías y detecta tendencias de mantenimiento. La analítica de gastos depende del plan contratado.",
+          alt: "Analítica de gastos de mantenimiento de CarCare Diary con gráfico mensual y categorías",
+        },
+        {
+          title: "Comparte el historial de mantenimiento",
+          description:
+            "Cuando quieras vender tu coche, genera un enlace al historial registrado. Los compradores pueden consultar las revisiones documentadas antes de decidir.",
+          alt: "Historial de mantenimiento compartido desde CarCare Diary en un navegador móvil",
+        },
+      ],
+    },
+    howItWorks: {
+      eyebrow: "Cómo funciona",
+      headingLine: "Empieza a registrar el mantenimiento",
+      headingAccent: "en pocos minutos",
+      intro: "Comenzar es sencillo. Con tres pasos tendrás tu diario de mantenimiento listo.",
+      stepLabel: (n) => `PASO ${n}`,
+      steps: [
+        {
+          number: "01",
+          title: "Añade tu coche",
+          description:
+            "Crea una ficha con una foto y los datos básicos del vehículo. Solo te llevará un momento.",
+        },
+        {
+          number: "02",
+          title: "Registra cada revisión",
+          description:
+            "Anota el trabajo realizado, la fecha, el kilometraje y las notas. Así irás construyendo tu historial.",
+        },
+        {
+          number: "03",
+          title: "Mantén todo al día",
+          description:
+            "Consulta los recordatorios cuando toque una revisión y comparte el historial mediante un enlace cuando lo necesites.",
+        },
+      ],
+    },
+    valueSection: {
+      eyebrow: "Por qué importa",
+      headingLine: "Ventajas de mantener",
+      headingAccent: "un historial de revisiones ordenado",
+      intro:
+        "Un registro completo facilita el mantenimiento a tiempo, reúne la información en un solo lugar y puede ayudarte al vender el vehículo.",
+      values: [
+        {
+          icon: TrendingUp,
+          title: "Genera confianza al vender",
+          description:
+            "Un historial documentado permite mostrar qué trabajos se han realizado. Puede reducir dudas y ayudar a justificar el precio de venta.",
+        },
+        {
+          icon: ShieldCheck,
+          title: "No olvides las revisiones",
+          description:
+            "Dejar pasar un mantenimiento puede acabar en averías más costosas. Los recordatorios y estados de vencimiento te ayudan a anticiparte.",
+        },
+        {
+          icon: FolderOpen,
+          title: "Todos los registros en un sitio",
+          description:
+            "Olvídate de recibos perdidos y notas dispersas. Tus revisiones quedan organizadas por categoría y disponibles desde el móvil.",
+        },
+      ],
+    },
+    businessSection: {
+      eyebrow: "¿Varios vehículos?",
+      heading: "También para familias y pequeñas flotas",
+      body:
+        "Tanto si tienes dos coches en casa como varios vehículos de empresa, CarCare Diary permite organizar su mantenimiento desde una misma cuenta.",
+      points: [
+        { icon: Car, text: "Registra el mantenimiento de cada vehículo en una sola cuenta" },
+        {
+          icon: BarChart3,
+          text: "Consulta los gastos de mantenimiento del conjunto de vehículos (según plan)",
+        },
+        { icon: Building2, text: "Mantén un historial independiente y ordenado de cada vehículo" },
+      ],
+      ctaLabel: "Descubre CarCare Diary para empresas",
+      ctaTo: "/es/gestion-mantenimiento-flotas",
+    },
+    landingFaq: {
+      eyebrow: "Preguntas frecuentes",
+      heading: "Preguntas frecuentes sobre CarCare Diary",
+      intro: "Todo lo que necesitas saber sobre la app de mantenimiento de vehículos.",
+      items: [
+        {
+          question: "¿Qué es CarCare Diary?",
+          answer:
+            "CarCare Diary es una app para iPhone y Android que permite registrar el mantenimiento de tu coche, controlar el kilometraje, recibir avisos de revisiones y crear un historial de servicio que puedes compartir.",
+        },
+        {
+          question: "¿CarCare Diary es gratis?",
+          answer:
+            "Sí. El plan gratuito permite gestionar un vehículo y utilizar el registro de mantenimiento, el control del kilometraje, los recordatorios y el enlace al historial. Hay planes de pago para varios vehículos y funciones adicionales.",
+        },
+        {
+          question: "¿Qué trabajos de mantenimiento puedo registrar?",
+          answer:
+            "Cambios de aceite, pastillas de freno, filtros, bujías, rotación y sustitución de neumáticos, líquidos, inspecciones, baterías y mucho más. Cada registro puede incluir fecha, kilometraje, especificaciones y notas.",
+        },
+        {
+          question: "¿Cómo funcionan los recordatorios de mantenimiento?",
+          answer:
+            "CarCare Diary calcula qué revisiones se aproximan a partir de tu historial, el kilometraje actual y los intervalos configurados. Puedes consultar el estado de cada trabajo y recibir avisos cuando corresponda.",
+        },
+        {
+          question: "¿Puedo compartir el historial de mantenimiento de mi coche?",
+          answer:
+            "Sí. Puedes generar un enlace público al historial compartible de tu vehículo. Resulta especialmente útil al venderlo, ya que los compradores pueden consultar las revisiones registradas.",
+        },
+        {
+          question: "¿Puedo gestionar varios vehículos?",
+          answer:
+            "El plan gratuito cubre un vehículo. Base permite hasta tres y Pro permite gestionar más, según el plan vigente. Cada uno tiene su propio registro y recordatorios.",
+        },
+        {
+          question: "¿CarCare Diary está disponible para iPhone y Android?",
+          answer: "Sí. Puedes descargar la app gratis desde App Store y Google Play.",
+        },
+        {
+          question: "¿Por qué es útil tener un historial al vender el coche?",
+          answer:
+            "Un registro de revisiones documenta qué mantenimiento se ha realizado. Con CarCare Diary puedes compartirlo mediante un enlace para que los posibles compradores conozcan mejor el cuidado que ha recibido el vehículo.",
+        },
+      ],
+    },
+    downloadCta: {
+      eyebrow: "Descarga la app",
+      headingLine: "Empieza a controlar el mantenimiento de tu coche",
+      headingAccent: "hoy mismo",
+      body:
+        "CarCare Diary es una app gratuita para iPhone y Android. Registra revisiones, actualiza el kilometraje, recibe recordatorios y comparte el historial de mantenimiento.",
+      link1: { label: "App de mantenimiento", to: "/es/app-mantenimiento-coche" },
+      link2: { label: "Historial de revisiones", to: "/es/historial-mantenimiento-coche" },
+      link3: { label: "Registro de mantenimiento", to: "/es/registro-mantenimiento-vehiculo" },
     },
   },
 };

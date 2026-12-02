@@ -46,7 +46,9 @@ export function Features({ locale = "en" }: { locale?: LandingLocale }) {
           {features.footerPrefix}{" "}
           <Link
             to={
-              locale === "de"
+              locale === "es"
+                ? "/es/app-mantenimiento-coche"
+                : locale === "de"
                 ? "/de/autowartung-app"
                 : locale === "fr"
                   ? "/fr/suivi-entretien-voiture"
@@ -58,7 +60,9 @@ export function Features({ locale = "en" }: { locale?: LandingLocale }) {
           </Link>
           {" · "}
           <Link
-            to={locale === "fr" ? "/fr/blog" : "/blog"}
+            to={
+              locale === "es" ? "/es/blog" : locale === "fr" ? "/fr/blog" : "/blog"
+            }
             className="text-accent font-semibold hover:text-white transition-colors"
           >
             {features.linkGuides}

@@ -3,6 +3,7 @@ import { AppStoreButton, GooglePlayButton } from "./StoreButtons";
 import type { LandingLocale } from "./landingStrings";
 import { landingStrings } from "./landingStrings";
 import { DE_SITE } from "../../de-poc/deSiteChrome";
+import { ES_SITE } from "../../es-poc/esSiteChrome";
 
 export function DownloadCTA({ locale = "en" }: { locale?: LandingLocale }) {
   const download = landingStrings[locale].downloadCta;
@@ -27,21 +28,27 @@ export function DownloadCTA({ locale = "en" }: { locale?: LandingLocale }) {
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
               <AppStoreButton
                 kicker={
-                  locale === "de"
+                  locale === "es"
+                    ? ES_SITE.store.appStoreKicker
+                    : locale === "de"
                     ? DE_SITE.store.appStoreKicker
                     : locale === "fr"
                       ? "Télécharger sur"
                       : undefined
                 }
                 storeName={
-                  locale === "de"
+                  locale === "es"
+                    ? ES_SITE.store.appStoreName
+                    : locale === "de"
                     ? DE_SITE.store.appStoreName
                     : locale === "fr"
                       ? "l'App Store"
                       : undefined
                 }
                 ariaLabel={
-                  locale === "de"
+                  locale === "es"
+                    ? ES_SITE.store.appStoreAria
+                    : locale === "de"
                     ? DE_SITE.store.appStoreAria
                     : locale === "fr"
                       ? "Télécharger CarCare Diary sur l'App Store"
@@ -50,21 +57,27 @@ export function DownloadCTA({ locale = "en" }: { locale?: LandingLocale }) {
               />
               <GooglePlayButton
                 kicker={
-                  locale === "de"
+                  locale === "es"
+                    ? ES_SITE.store.playKicker
+                    : locale === "de"
                     ? DE_SITE.store.playKicker
                     : locale === "fr"
                       ? "Disponible sur"
                       : undefined
                 }
                 storeName={
-                  locale === "de"
+                  locale === "es"
+                    ? ES_SITE.store.playName
+                    : locale === "de"
                     ? DE_SITE.store.playName
                     : locale === "fr"
                       ? "Google Play"
                       : undefined
                 }
                 ariaLabel={
-                  locale === "de"
+                  locale === "es"
+                    ? ES_SITE.store.playAria
+                    : locale === "de"
                     ? DE_SITE.store.playAria
                     : locale === "fr"
                       ? "Télécharger CarCare Diary sur Google Play"

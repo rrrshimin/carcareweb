@@ -134,9 +134,76 @@ export const EN_TO_DE_BLOG_PATH: Readonly<Record<string, string>> = {
   "/blog/why-is-there-white-smoke-from-exhaust": "/de/blog/weisser-rauch-auspuff-ursachen"
 };
 
+export const EN_TO_ES_PRODUCT_PATH: Readonly<Record<string, string>> = {
+  "/": "/es",
+  "/car-maintenance-tracker": "/es/app-mantenimiento-coche",
+  "/car-service-history": "/es/historial-mantenimiento-coche",
+  "/car-service-history-app": "/es/app-historial-mantenimiento-coche",
+  "/vehicle-maintenance-log": "/es/registro-mantenimiento-vehiculo",
+  "/vehicle-service-reminder-app": "/es/recordatorios-mantenimiento-coche",
+  "/share-car-maintenance-history": "/es/compartir-historial-mantenimiento-coche",
+  "/how-carcare-diary-works": "/es/como-funciona-carcare-diary",
+  "/fleet-management-app": "/es/gestion-mantenimiento-flotas",
+  "/fleet-maintenance-app": "/es/app-mantenimiento-flotas",
+  "/small-business-fleet-management-app": "/es/mantenimiento-vehiculos-pequenas-empresas",
+  "/car-rental-fleet-maintenance-app": "/es/mantenimiento-flotas-alquiler-coches",
+  "/vehicle-maintenance-app-for-dealers": "/es/historial-mantenimiento-vehiculos-compraventa"
+};
+
+export const EN_TO_ES_BLOG_PATH: Readonly<Record<string, string>> = {
+  "/blog/car-maintenance-checklist": "/es/blog/lista-mantenimiento-coche",
+  "/blog/car-maintenance-schedule-by-mileage": "/es/blog/mantenimiento-coche-por-kilometros",
+  "/blog/what-to-include-in-a-car-service-history": "/es/blog/que-incluir-historial-mantenimiento-coche",
+  "/blog/when-to-change-coolant": "/es/blog/cuando-cambiar-liquido-refrigerante",
+  "/blog/when-to-change-engine-oil": "/es/blog/cuando-cambiar-aceite-motor",
+  "/blog/when-to-replace-brake-pads": "/es/blog/cuando-cambiar-pastillas-freno",
+  "/blog/why-wont-my-car-start": "/es/blog/por-que-mi-coche-no-arranca",
+  "/blog/when-to-check-tire-pressure": "/es/blog/cuando-revisar-presion-neumaticos",
+  "/blog/what-does-check-engine-light-mean": "/es/blog/testigo-motor-encendido-causas",
+  "/blog/when-to-change-brake-fluid": "/es/blog/cuando-cambiar-liquido-frenos",
+  "/blog/what-car-fluids-should-i-check": "/es/blog/que-liquidos-coche-revisar",
+  "/blog/used-car-inspection-checklist": "/es/blog/checklist-comprar-coche-segunda-mano",
+  "/blog/when-to-change-oil-filter": "/es/blog/cuando-cambiar-filtro-aceite",
+  "/blog/when-to-change-fuel-filter": "/es/blog/cuando-cambiar-filtro-combustible",
+  "/blog/when-to-change-power-steering-fluid": "/es/blog/cuando-cambiar-liquido-direccion-asistida",
+  "/blog/when-to-change-transmission-fluid": "/es/blog/cuando-cambiar-aceite-transmision",
+  "/blog/when-to-get-wheel-alignment": "/es/blog/cuando-hacer-alineacion-ruedas",
+  "/blog/when-to-replace-brake-rotors": "/es/blog/cuando-cambiar-discos-freno",
+  "/blog/when-to-replace-cabin-air-filter": "/es/blog/cuando-cambiar-filtro-habitaculo",
+  "/blog/when-to-replace-car-battery": "/es/blog/cuando-cambiar-bateria-coche",
+  "/blog/when-to-replace-engine-air-filter": "/es/blog/cuando-cambiar-filtro-aire-motor",
+  "/blog/when-to-replace-headlights": "/es/blog/cuando-cambiar-bombillas-faros-coche",
+  "/blog/when-to-replace-serpentine-belt": "/es/blog/cuando-cambiar-correa-accesorios-coche",
+  "/blog/when-to-replace-shocks-and-struts": "/es/blog/cuando-cambiar-amortiguadores-coche",
+  "/blog/when-to-replace-spark-plugs": "/es/blog/cuando-cambiar-bujias-coche",
+  "/blog/when-to-replace-timing-belt": "/es/blog/cuando-cambiar-correa-distribucion-coche",
+  "/blog/when-to-replace-tires": "/es/blog/cuando-cambiar-neumaticos-coche",
+  "/blog/when-to-replace-windshield-wipers": "/es/blog/cuando-cambiar-escobillas-limpiaparabrisas",
+  "/blog/when-to-rotate-tires": "/es/blog/cada-cuanto-rotar-neumaticos",
+  "/blog/when-to-service-car-ac": "/es/blog/cuando-revisar-aire-acondicionado-coche",
+  "/blog/why-are-my-brakes-squeaking": "/es/blog/por-que-chirrian-frenos-coche",
+  "/blog/why-are-my-tires-wearing-unevenly": "/es/blog/desgaste-irregular-neumaticos-causas",
+  "/blog/why-does-my-car-battery-keep-dying": "/es/blog/bateria-coche-se-descarga-constantemente",
+  "/blog/why-does-my-car-smell-like-burning": "/es/blog/olor-quemado-coche-causas",
+  "/blog/why-does-my-car-smell-like-gas": "/es/blog/olor-gasolina-coche-causas",
+  "/blog/how-to-keep-car-service-records-organized": "/es/blog/organizar-historial-mantenimiento-coche",
+  "/blog/how-to-prepare-car-for-road-trip": "/es/blog/preparar-coche-viaje-largo",
+  "/blog/how-to-track-car-maintenance": "/es/blog/como-registrar-mantenimiento-coche",
+  "/blog/why-is-my-car-leaking-coolant": "/es/blog/perdida-liquido-refrigerante-coche",
+  "/blog/why-is-my-car-leaking-oil": "/es/blog/fuga-aceite-motor-coche",
+  "/blog/why-is-my-car-overheating": "/es/blog/motor-coche-se-calienta-causas",
+  "/blog/why-is-my-car-pulling-to-one-side": "/es/blog/coche-se-desvia-hacia-un-lado",
+  "/blog/why-is-my-car-shaking": "/es/blog/coche-vibra-causas",
+  "/blog/why-is-my-fuel-economy-getting-worse": "/es/blog/por-que-coche-consume-mas-combustible",
+  "/blog/why-is-my-steering-wheel-shaking": "/es/blog/volante-vibra-causas",
+  "/blog/why-is-there-white-smoke-from-exhaust": "/es/blog/humo-blanco-escape-coche"
+};
+
 export const FR_PUBLISHED_FR_PATHS = new Set<string>(["/fr/blog/comment-suivre-entretien-voiture", "/fr/blog/que-contient-historique-entretien-voiture", "/fr/blog/tableau-entretien-voiture-kilometrage", "/fr/blog/quand-faire-vidange-voiture", "/fr/blog/quand-changer-liquide-refroidissement", "/fr/blog/quand-changer-plaquettes-frein", "/fr/blog/quand-verifier-pression-pneus", "/fr/blog/voiture-ne-demarre-pas-causes", "/fr/blog/organiser-historique-entretien-voiture", "/fr/blog/preparer-voiture-long-trajet", "/fr/blog/checklist-entretien-voiture", "/fr/blog/checklist-achat-voiture-occasion", "/fr/blog/quels-liquides-verifier-voiture", "/fr/blog/voyant-moteur-allume-signification", "/fr/blog/quand-changer-liquide-de-frein", "/fr/blog/quand-changer-filtre-carburant", "/fr/blog/quand-changer-filtre-huile", "/fr/blog/quand-changer-liquide-direction-assistee", "/fr/blog/quand-changer-huile-boite-vitesses", "/fr/blog/quand-faire-geometrie-roues", "/fr/blog/quand-changer-disques-frein", "/fr/blog/quand-changer-filtre-habitacle", "/fr/blog/quand-changer-batterie-voiture", "/fr/blog/quand-changer-filtre-air-moteur", "/fr/blog/quand-changer-ampoules-phares", "/fr/blog/quand-changer-courroie-accessoires", "/fr/blog/quand-changer-amortisseurs-voiture", "/fr/blog/quand-changer-bougies-allumage", "/fr/blog/quand-changer-courroie-distribution", "/fr/blog/quand-changer-pneus-voiture", "/fr/blog/quand-changer-essuie-glaces-voiture", "/fr/blog/quand-permuter-pneus-voiture", "/fr/blog/quand-entretenir-climatisation-voiture", "/fr/blog/pourquoi-freins-voiture-grincent", "/fr/blog/usure-irreguliere-pneus-causes", "/fr/blog/batterie-voiture-se-decharge-souvent", "/fr/blog/odeur-brule-voiture-causes", "/fr/blog/odeur-essence-voiture-causes", "/fr/blog/fuite-liquide-refroidissement-voiture", "/fr/blog/fuite-huile-moteur-voiture", "/fr/blog/moteur-voiture-surchauffe-causes", "/fr/blog/voiture-tire-droite-gauche-causes", "/fr/blog/voiture-vibre-tremble-causes", "/fr/blog/pourquoi-voiture-consomme-plus-carburant", "/fr/blog/volant-voiture-tremble-causes", "/fr/blog/fumee-blanche-echappement-voiture"]);
 
 export const DE_PUBLISHED_DE_PATHS = new Set<string>(["/de/blog/autowartung-dokumentieren", "/de/blog/was-gehoert-in-auto-servicehistorie", "/de/blog/auto-wartungsplan-kilometer", "/de/blog/wann-motoroel-wechseln", "/de/blog/wann-kuehlmittel-wechseln", "/de/blog/wann-bremsbelaege-wechseln", "/de/blog/wann-reifendruck-pruefen", "/de/blog/auto-springt-nicht-an-ursachen", "/de/blog/auto-serviceunterlagen-organisieren", "/de/blog/auto-vor-langer-fahrt-pruefen", "/de/blog/auto-wartungscheckliste", "/de/blog/gebrauchtwagen-checkliste-kauf", "/de/blog/auto-fluessigkeiten-kontrollieren", "/de/blog/motorkontrollleuchte-leuchtet-ursachen", "/de/blog/wann-bremsfluessigkeit-wechseln", "/de/blog/wann-kraftstofffilter-wechseln", "/de/blog/wann-oelfilter-wechseln", "/de/blog/wann-servolenkungsoel-wechseln", "/de/blog/wann-getriebeoel-wechseln", "/de/blog/wann-achsvermessung-spureinstellung", "/de/blog/wann-bremsscheiben-wechseln", "/de/blog/wann-innenraumfilter-wechseln", "/de/blog/wann-autobatterie-wechseln", "/de/blog/wann-motorluftfilter-wechseln", "/de/blog/wann-scheinwerferlampen-wechseln", "/de/blog/wann-keilrippenriemen-wechseln", "/de/blog/wann-stossdaempfer-federbeine-wechseln", "/de/blog/wann-zuendkerzen-wechseln", "/de/blog/wann-zahnriemen-wechseln", "/de/blog/wann-autoreifen-wechseln", "/de/blog/wann-scheibenwischer-wechseln", "/de/blog/wann-reifen-position-wechseln", "/de/blog/auto-klimaanlage-warten-wann", "/de/blog/bremsen-quietschen-ursachen", "/de/blog/reifen-ungleichmaessig-abgefahren-ursachen", "/de/blog/autobatterie-immer-wieder-leer", "/de/blog/brandgeruch-im-auto-ursachen", "/de/blog/benzingeruch-im-auto-ursachen", "/de/blog/kuehlmittelverlust-auto-ursachen", "/de/blog/oelverlust-auto-ursachen", "/de/blog/motor-ueberhitzt-ursachen", "/de/blog/auto-zieht-zur-seite-ursachen", "/de/blog/auto-vibriert-ursachen", "/de/blog/auto-verbraucht-mehr-sprit-ursachen", "/de/blog/lenkrad-vibriert-ursachen", "/de/blog/weisser-rauch-auspuff-ursachen"]);
+
+export const ES_PUBLISHED_ES_PATHS = new Set<string>(["/es/blog/lista-mantenimiento-coche", "/es/blog/mantenimiento-coche-por-kilometros", "/es/blog/que-incluir-historial-mantenimiento-coche", "/es/blog/cuando-cambiar-liquido-refrigerante", "/es/blog/cuando-cambiar-aceite-motor", "/es/blog/cuando-cambiar-pastillas-freno", "/es/blog/por-que-mi-coche-no-arranca", "/es/blog/cuando-revisar-presion-neumaticos", "/es/blog/testigo-motor-encendido-causas", "/es/blog/cuando-cambiar-liquido-frenos", "/es/blog/que-liquidos-coche-revisar", "/es/blog/checklist-comprar-coche-segunda-mano", "/es/blog/cuando-cambiar-filtro-aceite", "/es/blog/cuando-cambiar-filtro-combustible", "/es/blog/cuando-cambiar-liquido-direccion-asistida", "/es/blog/cuando-cambiar-aceite-transmision", "/es/blog/cuando-hacer-alineacion-ruedas", "/es/blog/cuando-cambiar-discos-freno", "/es/blog/cuando-cambiar-filtro-habitaculo", "/es/blog/cuando-cambiar-bateria-coche", "/es/blog/cuando-cambiar-filtro-aire-motor", "/es/blog/cuando-cambiar-bombillas-faros-coche", "/es/blog/cuando-cambiar-correa-accesorios-coche", "/es/blog/cuando-cambiar-amortiguadores-coche", "/es/blog/cuando-cambiar-bujias-coche", "/es/blog/cuando-cambiar-correa-distribucion-coche", "/es/blog/cuando-cambiar-neumaticos-coche", "/es/blog/cuando-cambiar-escobillas-limpiaparabrisas", "/es/blog/cada-cuanto-rotar-neumaticos", "/es/blog/cuando-revisar-aire-acondicionado-coche", "/es/blog/por-que-chirrian-frenos-coche", "/es/blog/desgaste-irregular-neumaticos-causas", "/es/blog/bateria-coche-se-descarga-constantemente", "/es/blog/olor-quemado-coche-causas", "/es/blog/olor-gasolina-coche-causas", "/es/blog/organizar-historial-mantenimiento-coche", "/es/blog/preparar-coche-viaje-largo", "/es/blog/como-registrar-mantenimiento-coche", "/es/blog/perdida-liquido-refrigerante-coche", "/es/blog/fuga-aceite-motor-coche", "/es/blog/motor-coche-se-calienta-causas", "/es/blog/coche-se-desvia-hacia-un-lado", "/es/blog/coche-vibra-causas", "/es/blog/por-que-coche-consume-mas-combustible", "/es/blog/volante-vibra-causas", "/es/blog/humo-blanco-escape-coche"]);
 
 export const FR_PUBLISHED_EN_PATHS = new Set<string>(["/blog/how-to-track-car-maintenance", "/blog/what-to-include-in-a-car-service-history", "/blog/car-maintenance-schedule-by-mileage", "/blog/when-to-change-engine-oil", "/blog/when-to-change-coolant", "/blog/when-to-replace-brake-pads", "/blog/when-to-check-tire-pressure", "/blog/why-wont-my-car-start", "/blog/how-to-keep-car-service-records-organized", "/blog/how-to-prepare-car-for-road-trip", "/blog/car-maintenance-checklist", "/blog/used-car-inspection-checklist", "/blog/what-car-fluids-should-i-check", "/blog/what-does-check-engine-light-mean", "/blog/when-to-change-brake-fluid", "/blog/when-to-change-fuel-filter", "/blog/when-to-change-oil-filter", "/blog/when-to-change-power-steering-fluid", "/blog/when-to-change-transmission-fluid", "/blog/when-to-get-wheel-alignment", "/blog/when-to-replace-brake-rotors", "/blog/when-to-replace-cabin-air-filter", "/blog/when-to-replace-car-battery", "/blog/when-to-replace-engine-air-filter", "/blog/when-to-replace-headlights", "/blog/when-to-replace-serpentine-belt", "/blog/when-to-replace-shocks-and-struts", "/blog/when-to-replace-spark-plugs", "/blog/when-to-replace-timing-belt", "/blog/when-to-replace-tires", "/blog/when-to-replace-windshield-wipers", "/blog/when-to-rotate-tires", "/blog/when-to-service-car-ac", "/blog/why-are-my-brakes-squeaking", "/blog/why-are-my-tires-wearing-unevenly", "/blog/why-does-my-car-battery-keep-dying", "/blog/why-does-my-car-smell-like-burning", "/blog/why-does-my-car-smell-like-gas", "/blog/why-is-my-car-leaking-coolant", "/blog/why-is-my-car-leaking-oil", "/blog/why-is-my-car-overheating", "/blog/why-is-my-car-pulling-to-one-side", "/blog/why-is-my-car-shaking", "/blog/why-is-my-fuel-economy-getting-worse", "/blog/why-is-my-steering-wheel-shaking", "/blog/why-is-there-white-smoke-from-exhaust"]);
 
@@ -156,15 +223,26 @@ const DE_TO_EN_BLOG: Map<string, string> = new Map(
   Object.entries(EN_TO_DE_BLOG_PATH).map(([en, de]) => [de, en]),
 );
 
+const ES_TO_EN_PRODUCT: Map<string, string> = new Map(
+  Object.entries(EN_TO_ES_PRODUCT_PATH).map(([en, es]) => [es, en]),
+);
+
+const ES_TO_EN_BLOG: Map<string, string> = new Map(
+  Object.entries(EN_TO_ES_BLOG_PATH).map(([en, es]) => [es, en]),
+);
+
 function trilingualBlogAlternatesFromEn(enPath: string): readonly HreflangAlternate[] | undefined {
   const fr = EN_TO_FR_BLOG_PATH[enPath];
   const de = EN_TO_DE_BLOG_PATH[enPath];
+  const es = EN_TO_ES_BLOG_PATH[enPath];
   const frOk = Boolean(fr && FR_PUBLISHED_FR_PATHS.has(fr));
   const deOk = Boolean(de && DE_PUBLISHED_DE_PATHS.has(de));
-  if (!frOk && !deOk) return undefined;
+  const esOk = Boolean(es && ES_PUBLISHED_ES_PATHS.has(es));
+  if (!frOk && !deOk && !esOk) return undefined;
   const alts: HreflangAlternate[] = [{ hreflang: "en", path: enPath }];
   if (frOk) alts.push({ hreflang: "fr", path: fr });
   if (deOk) alts.push({ hreflang: "de", path: de });
+  if (esOk) alts.push({ hreflang: "es", path: es });
   alts.push({ hreflang: "x-default", path: enPath });
   return alts;
 }
@@ -175,6 +253,7 @@ function blogHubAlternatesTriple(): readonly HreflangAlternate[] {
     { hreflang: "fr", path: FR_BLOG_HUB_PATH },
   ];
   if (DE_PUBLISHED_DE_PATHS.size > 0) alts.push({ hreflang: "de", path: "/de/blog" });
+  if (ES_PUBLISHED_ES_PATHS.size > 0) alts.push({ hreflang: "es", path: "/es/blog" });
   alts.push({ hreflang: "x-default", path: "/blog" });
   return alts;
 }
@@ -182,12 +261,14 @@ function blogHubAlternatesTriple(): readonly HreflangAlternate[] {
 function trilingualProductAlternatesFromEn(enPath: string): readonly HreflangAlternate[] | undefined {
   const fr = EN_TO_FR_PRODUCT_PATH[enPath];
   const de = EN_TO_DE_PRODUCT_PATH[enPath];
+  const es = EN_TO_ES_PRODUCT_PATH[enPath];
   if (!fr) return undefined;
   const alts: HreflangAlternate[] = [
     { hreflang: "en", path: enPath },
     { hreflang: "fr", path: fr },
   ];
   if (de) alts.push({ hreflang: "de", path: de });
+  if (es) alts.push({ hreflang: "es", path: es });
   alts.push({ hreflang: "x-default", path: enPath });
   return alts;
 }
@@ -233,9 +314,9 @@ export function enBlogAlternatesWhenFrPublished(enPath: string): readonly Hrefla
   return trilingualBlogAlternatesFromEn(enPath);
 }
 
-/** EN /blog hub — hreflang when at least one FR or DE guide is published. */
+/** EN /blog hub — hreflang when at least one FR, DE, or ES guide is published. */
 export function blogHubAlternates(): readonly HreflangAlternate[] | undefined {
-  if (FR_PUBLISHED_FR_PATHS.size === 0 && DE_PUBLISHED_DE_PATHS.size === 0) return undefined;
+  if (FR_PUBLISHED_FR_PATHS.size === 0 && DE_PUBLISHED_DE_PATHS.size === 0 && ES_PUBLISHED_ES_PATHS.size === 0) return undefined;
   return blogHubAlternatesTriple();
 }
 
@@ -249,12 +330,27 @@ export function blogAlternatesForDe(dePath: string): readonly HreflangAlternate[
   return trilingualBlogAlternatesFromEn(en);
 }
 
+export function productAlternatesForEs(esPath: string): readonly HreflangAlternate[] | undefined {
+  const en = ES_TO_EN_PRODUCT.get(esPath);
+  if (!en) return undefined;
+  return trilingualProductAlternatesFromEn(en);
+}
+
+export function blogAlternatesForEs(esPath: string): readonly HreflangAlternate[] | undefined {
+  if (esPath === "/es/blog") {
+    if (ES_PUBLISHED_ES_PATHS.size === 0) return undefined;
+    return blogHubAlternatesTriple();
+  }
+  const en = ES_TO_EN_BLOG.get(esPath);
+  if (!en) return undefined;
+  return trilingualBlogAlternatesFromEn(en);
+}
+
 /** EN product paths — reciprocal hreflang (FR + DE product pages published). */
 export function enProductAlternatesWhenFrPublished(enPath: string): readonly HreflangAlternate[] | undefined {
   return trilingualProductAlternatesFromEn(enPath);
 }
 
-/** Production client: resolve markdown and structured internal guide links on FR pages. */
 export function resolveFrGuideInternalHrefProd(href: string): string {
   if (href.startsWith("/blog/")) {
     const fr = EN_TO_FR_BLOG_PATH[href];

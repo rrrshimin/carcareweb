@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 import { resolveFrGuideInternalHref } from "../../fr-poc/frPublishing";
 import { resolveDeGuideInternalHref } from "../../de-poc/dePublishing";
+import { resolveEsGuideInternalHref } from "../../es-poc/esPublishing";
 
 const INLINE_TOKEN =
   /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
@@ -48,9 +49,11 @@ export function renderGuideInline(text: string, keyPrefix = ""): ReactNode[] {
     if (mdLink) {
       const label = mdLink[1];
       const rawHref = mdLink[2];
-      const href = rawHref.startsWith("/de/")
-        ? resolveDeGuideInternalHref(rawHref)
-        : resolveFrGuideInternalHref(rawHref);
+      const href = rawHref.startsWith("/es/")
+        ? resolveEsGuideInternalHref(rawHref)
+        : rawHref.startsWith("/de/")
+          ? resolveDeGuideInternalHref(rawHref)
+          : resolveFrGuideInternalHref(rawHref);
       if (isExternalHref(href)) {
         return (
           <a

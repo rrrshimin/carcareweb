@@ -1,6 +1,7 @@
 import { useLocation } from "react-router-dom";
 import appleLogoSrc from "../../assets/AppleLogo.svg";
 import { DE_SITE } from "../../de-poc/deSiteChrome";
+import { ES_SITE } from "../../es-poc/esSiteChrome";
 import { getMarketingLocale } from "./marketingLocale";
 
 export const APP_STORE_URL =
@@ -28,7 +29,15 @@ function localizedAppStoreDefaults():
   | Pick<StoreButtonProps, "kicker" | "storeName" | "ariaLabel">
   | undefined {
   const { pathname } = useLocation();
-  if (getMarketingLocale(pathname) !== "de") return undefined;
+  const locale = getMarketingLocale(pathname);
+  if (locale === "es") {
+    return {
+      kicker: ES_SITE.store.appStoreKicker,
+      storeName: ES_SITE.store.appStoreName,
+      ariaLabel: ES_SITE.store.appStoreAria,
+    };
+  }
+  if (locale !== "de") return undefined;
   return {
     kicker: DE_SITE.store.appStoreKicker,
     storeName: DE_SITE.store.appStoreName,
@@ -40,7 +49,15 @@ function localizedPlayStoreDefaults():
   | Pick<StoreButtonProps, "kicker" | "storeName" | "ariaLabel">
   | undefined {
   const { pathname } = useLocation();
-  if (getMarketingLocale(pathname) !== "de") return undefined;
+  const locale = getMarketingLocale(pathname);
+  if (locale === "es") {
+    return {
+      kicker: ES_SITE.store.playKicker,
+      storeName: ES_SITE.store.playName,
+      ariaLabel: ES_SITE.store.playAria,
+    };
+  }
+  if (locale !== "de") return undefined;
   return {
     kicker: DE_SITE.store.playKicker,
     storeName: DE_SITE.store.playName,

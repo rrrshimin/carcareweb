@@ -14,6 +14,14 @@ import {
   DE_SITE,
   isDeLocalizedMarketingPath,
 } from "../../de-poc/deSiteChrome";
+import {
+  ES_FOOTER_GUIDE_LINKS,
+  ES_FOOTER_PRODUCT_LINKS,
+  ES_HELP_LINKS,
+  ES_LEGAL_LINKS,
+  ES_SITE,
+  isEsLocalizedMarketingPath,
+} from "../../es-poc/esSiteChrome";
 
 const productLinks = [
   { to: "/car-maintenance-tracker", label: "Car Maintenance Tracker" },
@@ -68,11 +76,36 @@ export function LandingFooter() {
   const { pathname } = useLocation();
   const fr = isFrLocalizedMarketingPath(pathname);
   const de = isDeLocalizedMarketingPath(pathname);
-  const activeGuideLinks = de ? [...DE_FOOTER_GUIDE_LINKS] : fr ? [...FR_FOOTER_GUIDE_LINKS] : guideLinksEn;
-  const activeProductLinks = de ? [...DE_FOOTER_PRODUCT_LINKS] : fr ? [...FR_FOOTER_PRODUCT_LINKS] : productLinks;
-  const activeLegalLinks = de ? [...DE_LEGAL_LINKS] : fr ? [...frLegalLinks] : legalLinksEn;
-  const activeHelpLinks = de ? [...DE_HELP_LINKS] : fr ? [...helpLinksFr] : helpLinksEn;
-  const site = de ? DE_SITE.footer : fr ? FR_SITE.footer : null;
+  const es = isEsLocalizedMarketingPath(pathname);
+  const activeGuideLinks = es
+    ? [...ES_FOOTER_GUIDE_LINKS]
+    : de
+      ? [...DE_FOOTER_GUIDE_LINKS]
+      : fr
+        ? [...FR_FOOTER_GUIDE_LINKS]
+        : guideLinksEn;
+  const activeProductLinks = es
+    ? [...ES_FOOTER_PRODUCT_LINKS]
+    : de
+      ? [...DE_FOOTER_PRODUCT_LINKS]
+      : fr
+        ? [...FR_FOOTER_PRODUCT_LINKS]
+        : productLinks;
+  const activeLegalLinks = es
+    ? [...ES_LEGAL_LINKS]
+    : de
+      ? [...DE_LEGAL_LINKS]
+      : fr
+        ? [...frLegalLinks]
+        : legalLinksEn;
+  const activeHelpLinks = es
+    ? [...ES_HELP_LINKS]
+    : de
+      ? [...DE_HELP_LINKS]
+      : fr
+        ? [...helpLinksFr]
+        : helpLinksEn;
+  const site = es ? ES_SITE.footer : de ? DE_SITE.footer : fr ? FR_SITE.footer : null;
   return (
     <footer className="border-t border-panel px-6 sm:px-10 lg:px-16 xl:px-20">
       <div className="max-w-[1280px] mx-auto py-12 md:py-16">

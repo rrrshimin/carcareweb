@@ -4,13 +4,13 @@ import { ChevronDown, CheckCircle2 } from "lucide-react";
 import type { AppCardProfile, GuideContentBlock, ListItem, LocalizedGuideContent } from "../../content/guides/types";
 
 function renderStatusCell(value: string) {
-  if (value === "Oui" || value === "Yes" || value === "Ja" || value === "Sí")
+  if (value === "Oui" || value === "Yes" || value === "Ja" || value === "Sí" || value === "Sì")
     return <span className="text-[13px] font-semibold text-emerald-400">{value}</span>;
-  if (value === "Limité" || value === "Limited" || value === "Begrenzt" || value === "Limitado")
+  if (value === "Limité" || value === "Limited" || value === "Begrenzt" || value === "Limitado" || value === "Limitato")
     return <span className="text-[13px] font-semibold text-accent">{value}</span>;
   if (value === "Non" || value === "No" || value === "Nein")
     return <span className="text-[13px] text-muted/60">{value}</span>;
-  if (value === "Non confirmé" || value === "Unclear" || value === "Unklar" || value === "No confirmado")
+  if (value === "Non confirmé" || value === "Unclear" || value === "Unklar" || value === "No confirmado" || value === "Non confermato")
     return <span className="text-[13px] italic text-muted/50">{value}</span>;
   return <span className="text-[13px] text-muted">{value}</span>;
 }
@@ -36,6 +36,7 @@ import {
   mergeEsAlternatesForSsg,
   resolveEsGuideInternalHref,
 } from "../../es-poc/esPublishing";
+import { mergeItAlternatesForSsg, resolveItGuideInternalHref } from "../../it-poc/itPublishing";
 import { renderGuideInline } from "./guideInlineRichText";
 
 interface LocalizedGuideArticleProps {
@@ -43,6 +44,7 @@ interface LocalizedGuideArticleProps {
 }
 
 function resolveGuideInternalHref(href: string, articlePath: string): string {
+  if (articlePath.startsWith("/it/")) return resolveItGuideInternalHref(href);
   if (articlePath.startsWith("/es/")) return resolveEsGuideInternalHref(href);
   if (articlePath.startsWith("/de/")) return resolveDeGuideInternalHref(href);
   return resolveFrGuideInternalHref(href);
@@ -52,15 +54,18 @@ export function LocalizedGuideArticle({ content }: LocalizedGuideArticleProps) {
   const jsonLd = useMemo(() => content.seo.jsonLd, [content.seo.jsonLd]);
   const de = content.seo.path.startsWith("/de/");
   const es = content.seo.path.startsWith("/es/");
+  const it = content.seo.path.startsWith("/it/");
 
   const pageSeo = useMemo(
     () =>
-      es
+      it
+        ? mergeItAlternatesForSsg({ ...content.seo, jsonLd })
+        : es
         ? mergeEsAlternatesForSsg({ ...content.seo, jsonLd })
         : de
           ? mergeDeAlternatesForSsg({ ...content.seo, jsonLd })
           : mergeFrAlternatesForSsg({ ...content.seo, jsonLd }),
-    [content.seo, jsonLd, de, es],
+    [content.seo, jsonLd, de, es, it],
   );
 
   usePageSeo(pageSeo);

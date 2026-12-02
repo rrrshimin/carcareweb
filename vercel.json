@@ -4,7 +4,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!fr/|de/|es/|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!fr/|de/|es/|it/|sitemap\\.xml|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ],

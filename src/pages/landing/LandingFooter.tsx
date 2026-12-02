@@ -22,6 +22,14 @@ import {
   ES_SITE,
   isEsLocalizedMarketingPath,
 } from "../../es-poc/esSiteChrome";
+import {
+  IT_FOOTER_GUIDE_LINKS,
+  IT_FOOTER_PRODUCT_LINKS,
+  IT_HELP_LINKS,
+  IT_LEGAL_LINKS,
+  IT_SITE,
+  isItLocalizedMarketingPath,
+} from "../../it-poc/itSiteChrome";
 
 const productLinks = [
   { to: "/car-maintenance-tracker", label: "Car Maintenance Tracker" },
@@ -77,35 +85,44 @@ export function LandingFooter() {
   const fr = isFrLocalizedMarketingPath(pathname);
   const de = isDeLocalizedMarketingPath(pathname);
   const es = isEsLocalizedMarketingPath(pathname);
-  const activeGuideLinks = es
+  const it = isItLocalizedMarketingPath(pathname);
+  const activeGuideLinks = it
+    ? [...IT_FOOTER_GUIDE_LINKS]
+    : es
     ? [...ES_FOOTER_GUIDE_LINKS]
     : de
       ? [...DE_FOOTER_GUIDE_LINKS]
       : fr
         ? [...FR_FOOTER_GUIDE_LINKS]
         : guideLinksEn;
-  const activeProductLinks = es
+  const activeProductLinks = it
+    ? [...IT_FOOTER_PRODUCT_LINKS]
+    : es
     ? [...ES_FOOTER_PRODUCT_LINKS]
     : de
       ? [...DE_FOOTER_PRODUCT_LINKS]
       : fr
         ? [...FR_FOOTER_PRODUCT_LINKS]
         : productLinks;
-  const activeLegalLinks = es
+  const activeLegalLinks = it
+    ? [...IT_LEGAL_LINKS]
+    : es
     ? [...ES_LEGAL_LINKS]
     : de
       ? [...DE_LEGAL_LINKS]
       : fr
         ? [...frLegalLinks]
         : legalLinksEn;
-  const activeHelpLinks = es
+  const activeHelpLinks = it
+    ? [...IT_HELP_LINKS]
+    : es
     ? [...ES_HELP_LINKS]
     : de
       ? [...DE_HELP_LINKS]
       : fr
         ? [...helpLinksFr]
         : helpLinksEn;
-  const site = es ? ES_SITE.footer : de ? DE_SITE.footer : fr ? FR_SITE.footer : null;
+  const site = it ? IT_SITE.footer : es ? ES_SITE.footer : de ? DE_SITE.footer : fr ? FR_SITE.footer : null;
   return (
     <footer className="border-t border-panel px-6 sm:px-10 lg:px-16 xl:px-20">
       <div className="max-w-[1280px] mx-auto py-12 md:py-16">

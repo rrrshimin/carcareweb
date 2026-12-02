@@ -24,6 +24,12 @@ import {
   isEsBlogSitePath,
   isEsMarketingChromeEnabled,
 } from "../../es-poc/esSiteChrome";
+import {
+  IT_BLOG_HUB_PATH,
+  IT_SITE,
+  isItBlogSitePath,
+  isItMarketingChromeEnabled,
+} from "../../it-poc/itSiteChrome";
 
 const IMAGES: Record<GuideCtaImage, { src: string; alt: string }> = {
   log: { src: addLogScreenshot, alt: "CarCare Diary screen for adding a service log entry" },
@@ -47,6 +53,7 @@ const EN_DOWNLOAD_BADGE = "Download for free";
 const FR_DOWNLOAD_BADGE = "Téléchargement gratuit";
 const DE_DOWNLOAD_BADGE = "Kostenlos herunterladen";
 const ES_DOWNLOAD_BADGE = "Descargar gratis";
+const IT_DOWNLOAD_BADGE = "Scarica gratis";
 const DE_CTA_IMAGE_ALT = "CarCare Diary: Wartungseintrag hinzufügen";
 const DE_CTA_END_SUBTITLE =
   "Erfasse Wartungen und Kilometerstände und bewahre die Fahrzeughistorie auf dem Smartphone auf.";
@@ -79,6 +86,14 @@ function isEsBlogGuidePath(pathname: string): boolean {
   );
 }
 
+function isItBlogGuidePath(pathname: string): boolean {
+  return (
+    isItMarketingChromeEnabled() &&
+    isItBlogSitePath(pathname) &&
+    pathname !== IT_BLOG_HUB_PATH
+  );
+}
+
 /** Direct store links with per-guide click tracking. White on the blue banners. */
 function StoreButtons({
   slug,
@@ -87,21 +102,26 @@ function StoreButtons({
 }: {
   slug: string;
   placement: GuideCtaPlacement;
-  locale: "en" | "fr" | "de" | "es";
+  locale: "en" | "fr" | "de" | "es" | "it";
 }) {
   // White focus ring on blue. Stacked and full width on phones, side by side from 640px.
   const btn = "w-full sm:w-auto min-h-12 focus-visible:outline-white!";
   const fr = locale === "fr";
   const de = locale === "de";
   const es = locale === "es";
-  const iosAria = es
+  const it = locale === "it";
+  const iosAria = it
+    ? IT_SITE.store.appStoreAria
+    : es
     ? ES_SITE.store.appStoreAria
     : de
       ? DE_SITE.store.appStoreAria
       : fr
         ? "Télécharger gratuitement CarCare Diary sur l'App Store"
         : "Download CarCare Diary for free on the App Store";
-  const playAria = es
+  const playAria = it
+    ? IT_SITE.store.playAria
+    : es
     ? ES_SITE.store.playAria
     : de
       ? DE_SITE.store.playAria
@@ -109,14 +129,18 @@ function StoreButtons({
         ? "Télécharger gratuitement CarCare Diary sur Google Play"
         : "Download CarCare Diary for free on Google Play";
   // FR official badge kicker text (Apple fr-FR: "Disponible sur l'" / Google fr-FR: "Disponible sur")
-  const iosKicker = es
+  const iosKicker = it
+    ? IT_SITE.store.appStoreKicker
+    : es
     ? ES_SITE.store.appStoreKicker
     : de
       ? DE_SITE.store.appStoreKicker
       : fr
         ? "Disponible sur l'"
         : undefined;
-  const playKicker = es
+  const playKicker = it
+    ? IT_SITE.store.playKicker
+    : es
     ? ES_SITE.store.playKicker
     : de
       ? DE_SITE.store.playKicker
@@ -156,11 +180,15 @@ export function GuideDownloadCTA({
   const frGuide = isFrBlogSitePath(pathname);
   const deGuide = isDeBlogSitePath(pathname);
   const esGuide = isEsMarketingChromeEnabled() && isEsBlogSitePath(pathname);
+  const itGuide = isItMarketingChromeEnabled() && isItBlogSitePath(pathname);
   const frArticle = isFrBlogGuidePath(pathname);
   const deArticle = isDeBlogGuidePath(pathname);
   const esArticle = isEsBlogGuidePath(pathname);
-  const locale = esGuide ? "es" : deGuide ? "de" : frGuide ? "fr" : "en";
-  const downloadBadge = esGuide
+  const itArticle = isItBlogGuidePath(pathname);
+  const locale = itGuide ? "it" : esGuide ? "es" : deGuide ? "de" : frGuide ? "fr" : "en";
+  const downloadBadge = itGuide
+    ? IT_DOWNLOAD_BADGE
+    : esGuide
     ? ES_DOWNLOAD_BADGE
     : deGuide
       ? DE_DOWNLOAD_BADGE
@@ -200,7 +228,9 @@ export function GuideDownloadCTA({
           <div className="mt-6 text-center">
             <Link
               to={
-                esArticle
+                itArticle
+                  ? IT_BLOG_HUB_PATH
+                  : esArticle
                   ? ES_BLOG_HUB_PATH
                   : deArticle
                     ? DE_BLOG_HUB_PATH
@@ -210,7 +240,9 @@ export function GuideDownloadCTA({
               }
               className="text-sm text-accent font-semibold hover:text-white transition-colors"
             >
-              {esArticle
+              {itArticle
+                ? IT_SITE.backToGuides
+                : esArticle
                 ? ES_SITE.backToGuides
                 : deArticle
                   ? DE_SITE.backToGuides

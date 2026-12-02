@@ -1,7 +1,7 @@
 import type { GuideCtaEntry } from "../guideCta";
 import type { HreflangAlternate, PageSeoHeadOptions } from "../../lib/pageSeoHead";
 
-export type GuideLocale = "fr" | "de" | "es";
+export type GuideLocale = "fr" | "de" | "es" | "it";
 
 /**
  * A single item in a `list` block.
@@ -176,34 +176,36 @@ export function buildGuideJsonLd(
       ? `${content.seo.description.slice(0, 157)}…`
       : content.seo.description;
 
-  const nodes: Record<string, unknown>[] = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: content.seo.title,
-      description: articleDescription,
-      url: alternatesArticleUrl,
-      datePublished: content.seo.datePublished ?? "2026-04-30",
-      dateModified: content.seo.dateModified ?? "2026-08-06",
-      inLanguage:
-        content.seo.lang === "fr"
-          ? "fr-FR"
-          : content.seo.lang === "de"
-            ? "de-DE"
-            : content.seo.lang === "es"
-              ? "es-ES"
+  const article: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: content.seo.title,
+    description: articleDescription,
+    url: alternatesArticleUrl,
+    inLanguage:
+      content.seo.lang === "fr"
+        ? "fr-FR"
+        : content.seo.lang === "de"
+          ? "de-DE"
+          : content.seo.lang === "es"
+            ? "es-ES"
+            : content.seo.lang === "it"
+              ? "it-IT"
               : content.seo.lang,
-      publisher: {
-        "@type": "Organization",
-        name: "CarCare Diary",
-        url: "https://www.carcarediary.com",
-      },
-      speakable: {
-        "@type": "SpeakableSpecification",
-        cssSelector: ["[data-speakable]"],
-      },
+    publisher: {
+      "@type": "Organization",
+      name: "CarCare Diary",
+      url: "https://www.carcarediary.com",
     },
-  ];
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["[data-speakable]"],
+    },
+  };
+  if (content.seo.datePublished) article.datePublished = content.seo.datePublished;
+  if (content.seo.dateModified) article.dateModified = content.seo.dateModified;
+
+  const nodes: Record<string, unknown>[] = [article];
 
   if (content.faqs.length > 0) {
     nodes.push({

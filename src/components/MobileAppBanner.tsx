@@ -5,6 +5,7 @@ import logoSrc from "../assets/logo.png";
 import { FR_SITE, isFrLocalizedMarketingPath } from "../fr-poc/frSiteChrome";
 import { DE_SITE, isDeLocalizedMarketingPath } from "../de-poc/deSiteChrome";
 import { ES_SITE, isEsLocalizedMarketingPath } from "../es-poc/esSiteChrome";
+import { IT_SITE, isItLocalizedMarketingPath } from "../it-poc/itSiteChrome";
 
 const DISMISS_KEY = "ccd_mobile_banner_dismissed_at";
 const DISMISS_COOLDOWN_MS = 1000 * 60 * 60 * 24 * 7;
@@ -45,9 +46,10 @@ const FLEET_LOCALE_PATHS = new Set(["/fleet-us", "/fleet-uk", "/fleet-fr"]);
 
 export function MobileAppBanner() {
   const { pathname } = useLocation();
-  const es = isEsLocalizedMarketingPath(pathname);
-  const de = !es && isDeLocalizedMarketingPath(pathname);
-  const fr = !es && !de && isFrLocalizedMarketingPath(pathname);
+  const it = isItLocalizedMarketingPath(pathname);
+  const es = !it && isEsLocalizedMarketingPath(pathname);
+  const de = !it && !es && isDeLocalizedMarketingPath(pathname);
+  const fr = !it && !es && !de && isFrLocalizedMarketingPath(pathname);
   const [platform, setPlatform] = useState<Platform>(null);
   const [show, setShow] = useState(false);
   const bannerRef = useRef<HTMLDivElement>(null);
@@ -110,7 +112,9 @@ export function MobileAppBanner() {
       className="fixed inset-x-0 top-0 z-[100] border-b border-gray-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 md:hidden"
       role="complementary"
       aria-label={
-        es
+        it
+          ? IT_SITE.mobileBanner.title
+          : es
           ? ES_SITE.mobileBanner.title
           : de
           ? DE_SITE.mobileBanner.title
@@ -124,7 +128,9 @@ export function MobileAppBanner() {
           type="button"
           onClick={dismiss}
           aria-label={
-            es
+            it
+              ? IT_SITE.mobileBanner.dismiss
+              : es
               ? ES_SITE.mobileBanner.dismiss
               : de
                 ? DE_SITE.mobileBanner.dismiss
@@ -148,7 +154,11 @@ export function MobileAppBanner() {
             CarCare Diary
           </p>
           <p className="truncate text-[11px] leading-tight text-gray-500">
-            {es
+            {it
+              ? platform === "ios"
+                ? IT_SITE.mobileBanner.freeOnAppStore
+                : IT_SITE.mobileBanner.freeOnPlay
+              : es
               ? platform === "ios"
                 ? ES_SITE.mobileBanner.freeOnAppStore
                 : ES_SITE.mobileBanner.freeOnPlay
@@ -168,7 +178,15 @@ export function MobileAppBanner() {
           rel="noopener noreferrer"
           className="shrink-0 rounded-full bg-blue-600 px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-blue-700 active:bg-blue-800"
         >
-          {es ? ES_SITE.mobileBanner.get : de ? DE_SITE.mobileBanner.get : fr ? FR_SITE.mobileBanner.get : "Get"}
+          {it
+            ? IT_SITE.mobileBanner.get
+            : es
+              ? ES_SITE.mobileBanner.get
+              : de
+                ? DE_SITE.mobileBanner.get
+                : fr
+                  ? FR_SITE.mobileBanner.get
+                  : "Get"}
         </a>
       </div>
     </div>

@@ -85,18 +85,24 @@ export function buildPageHeadHtml(options: PageSeoHeadOptions): string {
 export function buildBreadcrumbJsonLd(
   breadcrumbTitle: string,
   path: string,
-  options?: { locale?: "en" | "fr" | "de" | "es" },
+  options?: { locale?: "en" | "fr" | "de" | "es" | "it" },
 ) {
   const url = `${SITE_URL}${path}`;
   const locale = options?.locale;
   const fr = locale === "fr" || path.startsWith("/fr/blog/");
   const de = locale === "de" || path.startsWith("/de/blog/");
   const es = locale === "es" || path === "/es" || path.startsWith("/es/");
+  const it = locale === "it" || path === "/it" || path.startsWith("/it/");
   const frMarketing = (path === "/fr" || path.startsWith("/fr/")) && !path.startsWith("/fr/blog/");
   const deMarketing = (path === "/de" || path.startsWith("/de/")) && !path.startsWith("/de/blog/");
   const esMarketing = path === "/es" || (path.startsWith("/es/") && !path.startsWith("/es/blog/"));
-  const homeName = es ? "Inicio" : de ? "Startseite" : fr ? "Accueil" : "Home";
-  const guidesItem = es
+  const itMarketing = path === "/it" || (path.startsWith("/it/") && !path.startsWith("/it/blog/"));
+  const homeName = it ? "Home" : es ? "Inicio" : de ? "Startseite" : fr ? "Accueil" : "Home";
+  const guidesItem = it
+    ? itMarketing
+      ? `${SITE_URL}/it`
+      : `${SITE_URL}/it/blog`
+    : es
     ? esMarketing
       ? `${SITE_URL}/es`
       : `${SITE_URL}/es/blog`
@@ -109,7 +115,11 @@ export function buildBreadcrumbJsonLd(
         ? `${SITE_URL}/fr`
         : `${SITE_URL}/fr/blog`
       : `${SITE_URL}/blog`;
-  const guidesName = es
+  const guidesName = it
+    ? itMarketing
+      ? "Home prodotto"
+      : "Guide"
+    : es
     ? esMarketing
       ? "Inicio de producto"
       : "Guías"
@@ -126,7 +136,7 @@ export function buildBreadcrumbJsonLd(
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: homeName, item: es ? `${SITE_URL}/es` : de ? `${SITE_URL}/de` : SITE_URL },
+      { "@type": "ListItem", position: 1, name: homeName, item: it ? `${SITE_URL}/it` : es ? `${SITE_URL}/es` : de ? `${SITE_URL}/de` : SITE_URL },
       { "@type": "ListItem", position: 2, name: guidesName, item: guidesItem },
       { "@type": "ListItem", position: 3, name: breadcrumbTitle, item: url },
     ],
@@ -136,7 +146,7 @@ export function buildBreadcrumbJsonLd(
 export function buildBreadcrumbHeadScript(
   breadcrumbTitle: string,
   path: string,
-  options?: { locale?: "en" | "fr" | "de" | "es" },
+  options?: { locale?: "en" | "fr" | "de" | "es" | "it" },
 ): string {
   const data = buildBreadcrumbJsonLd(breadcrumbTitle, path, options);
   return `<script type="application/ld+json" data-seo="breadcrumb-jsonld">${JSON.stringify(data)}</script>`;

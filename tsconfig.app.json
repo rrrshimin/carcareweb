@@ -21,9 +21,11 @@
       "@fr-poc-routes": ["./src/fr-poc/extraRoutes.prod.pick.ts"],
       "@de-poc-routes": ["./src/de-poc/extraRoutes.prod.pick.ts"],
       "@es-poc-routes": ["./src/es-poc/extraRoutes.prod.pick.ts"],
+      "@it-poc-routes": ["./src/it-poc/extraRoutes.prod.pick.ts"],
       "@fr-poc-hub-registry": ["./src/fr-poc/frBlogRegistry.prod.ts"],
       "@de-poc-hub-registry": ["./src/de-poc/deBlogRegistry.prod.ts"],
-      "@es-poc-hub-registry": ["./src/es-poc/esBlogRegistry.prod.ts"]
+      "@es-poc-hub-registry": ["./src/es-poc/esBlogRegistry.prod.ts"],
+      "@it-poc-hub-registry": ["./src/it-poc/itBlogRegistry.prod.ts"]
     }
   },
   "include": ["src", "database.types.ts"]

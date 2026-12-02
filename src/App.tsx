@@ -6,9 +6,11 @@ import { MobileAppBanner } from "./components/MobileAppBanner";
 import { frPocRouteElement } from "@fr-poc-routes";
 import { dePocRouteElement } from "@de-poc-routes";
 import { esPocRouteElement } from "@es-poc-routes";
+import { itPocRouteElement } from "@it-poc-routes";
 
 const dePocBuild = Boolean(import.meta.env.VITE_DE_POC);
 const esPocBuild = Boolean(import.meta.env.VITE_ES_POC);
+const itPocBuild = Boolean(import.meta.env.VITE_IT_POC);
 
 const CarMaintenanceTrackerPage = lazy(() => import("./pages/CarMaintenanceTrackerPage"));
 const CarServiceHistoryPage = lazy(() => import("./pages/CarServiceHistoryPage"));
@@ -569,11 +571,14 @@ export function AppContent() {
           dePocRouteElement
         ) : esPocBuild ? (
           esPocRouteElement
+        ) : itPocBuild ? (
+          itPocRouteElement
         ) : (
           <>
             {frPocRouteElement}
             {dePocRouteElement}
             {esPocRouteElement}
+            {itPocRouteElement}
           </>
         )}
         <Route

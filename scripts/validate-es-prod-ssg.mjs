@@ -125,9 +125,9 @@ for (const file of files) {
   if (!html.includes('hreflang="es"')) fail(`${url}: missing hreflang es`);
   else pass(`${url}: hreflang es present`);
 
-  if (!html.includes('hreflang="en"') || !html.includes('hreflang="fr"') || !html.includes('hreflang="de"')) {
-    fail(`${url}: missing reciprocal en/fr/de hreflang`);
-  } else pass(`${url}: reciprocal en/fr/de hreflang`);
+  if (!html.includes('hreflang="en"') || !html.includes('hreflang="fr"') || !html.includes('hreflang="de"') || !html.includes('hreflang="it"')) {
+    fail(`${url}: missing reciprocal en/fr/de/it hreflang`);
+  } else pass(`${url}: reciprocal en/fr/de/it hreflang`);
 
   if (!html.includes(`rel="canonical"`) || !html.includes("https://www.carcarediary.com/es")) {
     fail(`${url}: missing ES canonical`);

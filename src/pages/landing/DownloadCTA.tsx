@@ -4,6 +4,7 @@ import type { LandingLocale } from "./landingStrings";
 import { landingStrings } from "./landingStrings";
 import { DE_SITE } from "../../de-poc/deSiteChrome";
 import { ES_SITE } from "../../es-poc/esSiteChrome";
+import { IT_SITE } from "../../it-poc/itSiteChrome";
 
 export function DownloadCTA({ locale = "en" }: { locale?: LandingLocale }) {
   const download = landingStrings[locale].downloadCta;
@@ -28,7 +29,9 @@ export function DownloadCTA({ locale = "en" }: { locale?: LandingLocale }) {
             <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
               <AppStoreButton
                 kicker={
-                  locale === "es"
+                  locale === "it"
+                    ? IT_SITE.store.appStoreKicker
+                    : locale === "es"
                     ? ES_SITE.store.appStoreKicker
                     : locale === "de"
                     ? DE_SITE.store.appStoreKicker
@@ -37,7 +40,9 @@ export function DownloadCTA({ locale = "en" }: { locale?: LandingLocale }) {
                       : undefined
                 }
                 storeName={
-                  locale === "es"
+                  locale === "it"
+                    ? IT_SITE.store.appStoreName
+                    : locale === "es"
                     ? ES_SITE.store.appStoreName
                     : locale === "de"
                     ? DE_SITE.store.appStoreName
@@ -46,7 +51,9 @@ export function DownloadCTA({ locale = "en" }: { locale?: LandingLocale }) {
                       : undefined
                 }
                 ariaLabel={
-                  locale === "es"
+                  locale === "it"
+                    ? IT_SITE.store.appStoreAria
+                    : locale === "es"
                     ? ES_SITE.store.appStoreAria
                     : locale === "de"
                     ? DE_SITE.store.appStoreAria
@@ -57,7 +64,9 @@ export function DownloadCTA({ locale = "en" }: { locale?: LandingLocale }) {
               />
               <GooglePlayButton
                 kicker={
-                  locale === "es"
+                  locale === "it"
+                    ? IT_SITE.store.playKicker
+                    : locale === "es"
                     ? ES_SITE.store.playKicker
                     : locale === "de"
                     ? DE_SITE.store.playKicker
@@ -66,7 +75,9 @@ export function DownloadCTA({ locale = "en" }: { locale?: LandingLocale }) {
                       : undefined
                 }
                 storeName={
-                  locale === "es"
+                  locale === "it"
+                    ? IT_SITE.store.playName
+                    : locale === "es"
                     ? ES_SITE.store.playName
                     : locale === "de"
                     ? DE_SITE.store.playName
@@ -75,7 +86,9 @@ export function DownloadCTA({ locale = "en" }: { locale?: LandingLocale }) {
                       : undefined
                 }
                 ariaLabel={
-                  locale === "es"
+                  locale === "it"
+                    ? IT_SITE.store.playAria
+                    : locale === "es"
                     ? ES_SITE.store.playAria
                     : locale === "de"
                     ? DE_SITE.store.playAria

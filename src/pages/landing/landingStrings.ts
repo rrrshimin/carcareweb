@@ -15,7 +15,7 @@ import {
   Gauge,
 } from "lucide-react";
 
-export type LandingLocale = "en" | "fr" | "de" | "es";
+export type LandingLocale = "en" | "fr" | "de" | "es" | "it";
 
 export type LandingFaqItem = { question: string; answer: string };
 
@@ -1045,6 +1045,238 @@ export const landingStrings: Record<LandingLocale, LandingStrings> = {
       link1: { label: "App de mantenimiento", to: "/es/app-mantenimiento-coche" },
       link2: { label: "Historial de revisiones", to: "/es/historial-mantenimiento-coche" },
       link3: { label: "Registro de mantenimiento", to: "/es/registro-mantenimiento-vehiculo" },
+    },
+  },
+  it: {
+    seoJsonLd: {
+      softwareAppDescription:
+        "App per registrare la manutenzione dell'auto, aggiornare il chilometraggio, ricevere promemoria e condividere lo storico degli interventi.",
+    },
+    hero: {
+      eyebrow: "App per la manutenzione auto",
+      titleLine: "Tieni sotto controllo la manutenzione e i tagliandi della tua auto",
+      titleAccent: "in un'unica app",
+      body:
+        "CarCare Diary è un'app gratuita per iPhone e Android con cui registrare tagliandi e riparazioni, aggiornare il chilometraggio, ricevere promemoria per gli interventi in scadenza e condividere lo storico della manutenzione del veicolo.",
+      subline: "Gratis per iPhone e Android",
+      heroImageAlt:
+        "Schermate di CarCare Diary con registro manutenzione auto e monitoraggio del chilometraggio",
+    },
+    trustBar: {
+      signals: [
+        { icon: trustIcons[0], text: "Per iPhone e Android" },
+        { icon: trustIcons[1], text: "Registro degli interventi" },
+        { icon: trustIcons[2], text: "Promemoria intelligenti" },
+        { icon: trustIcons[3], text: "Storico condivisibile" },
+        { icon: trustIcons[4], text: "Gestione di più veicoli" },
+      ],
+    },
+    features: {
+      eyebrow: "Funzionalità",
+      headingLine: "Tutto quello che serve per",
+      headingAccent: "gestire la manutenzione auto",
+      intro:
+        "Un registro ordinato di tagliandi e riparazioni, con promemoria, chilometraggio e storico condivisibile. Pensato per chi vuole prendersi cura della propria auto senza complicazioni.",
+      items: [
+        {
+          icon: Wrench,
+          title: "Registro manutenzione",
+          description:
+            "Annota cambi d'olio, lavori ai freni, sostituzioni dei filtri e qualsiasi altro intervento. Ogni voce riporta data, chilometraggio e note.",
+        },
+        {
+          icon: Bell,
+          title: "Promemoria dei tagliandi",
+          description:
+            "Scopri quando si avvicina il prossimo intervento. I promemoria si basano sugli interventi registrati, sul chilometraggio attuale e sugli intervalli impostati.",
+        },
+        {
+          icon: Gauge,
+          title: "Monitoraggio chilometraggio",
+          description:
+            "Aggiorna il contachilometri per mantenere precisi gli intervalli di manutenzione mentre utilizzi l'auto.",
+        },
+        {
+          icon: Car,
+          title: "Scheda del veicolo",
+          description:
+            "Conserva marca, modello, anno, alimentazione e foto in un unico posto. Tutte le informazioni essenziali a colpo d'occhio.",
+        },
+        {
+          icon: History,
+          title: "Storico manutenzione",
+          description:
+            "Costruisci uno storico ordinato degli interventi effettuati. Filtra per categoria e consulta i lavori precedenti in qualsiasi momento.",
+        },
+        {
+          icon: Share2,
+          title: "Storico condivisibile",
+          description:
+            "Genera un link pubblico alla parte condivisibile dello storico. Utile prima di vendere l'auto o per mostrare i registri a un'officina.",
+        },
+      ],
+      footerPrefix: "Vuoi saperne di più?",
+      linkTracker: "Scopri come funziona l'app",
+      linkGuides: "Consulta le guide alla manutenzione",
+    },
+    appShowcase: {
+      eyebrow: "Dentro l'app",
+      headingLine: "Il diario di manutenzione della tua auto,",
+      headingAccent: "sempre aggiornato",
+      intro:
+        "Interventi, scadenze e informazioni del veicolo in una vista chiara e organizzata, per semplificare la manutenzione di tutti i giorni.",
+      rows: [
+        {
+          title: "Sai sempre cosa controllare",
+          description:
+            "Consulta a colpo d'occhio lo stato della manutenzione: prossimi interventi, chilometraggio, riepilogo delle spese e categorie di manutenzione. Il riepilogo dei costi dipende dal piano.",
+          alt: "Dashboard di CarCare Diary con stato manutenzione, chilometraggio e categorie degli interventi",
+        },
+        {
+          title: "Non perdere il prossimo tagliando",
+          description:
+            "Gli indicatori colorati distinguono gli interventi in scadenza da quelli già scaduti. Organizza cambi d'olio, filtri e controlli periodici.",
+          alt: "Promemoria di CarCare Diary con manutenzioni in scadenza e scadute",
+        },
+        {
+          title: "Capisci quanto spendi per la manutenzione",
+          description:
+            "Consulta le spese mese per mese, confronta le categorie e individua le tendenze di costo. Le analisi delle spese sono disponibili nei piani che le includono.",
+          alt: "Analisi delle spese di manutenzione in CarCare Diary con grafico mensile e categorie",
+        },
+        {
+          title: "Condividi lo storico degli interventi",
+          description:
+            "Quando vuoi vendere l'auto, crea un link pubblico con gli interventi condivisibili. I potenziali acquirenti possono consultare la manutenzione documentata prima di decidere.",
+          alt: "Pagina dello storico manutenzione condiviso di CarCare Diary in un browser mobile",
+        },
+      ],
+    },
+    howItWorks: {
+      eyebrow: "Come funziona",
+      headingLine: "Inizia a registrare la manutenzione",
+      headingAccent: "in pochi minuti",
+      intro: "Bastano tre semplici passaggi per creare il diario della tua auto.",
+      stepLabel: (n) => `PASSAGGIO ${n}`,
+      steps: [
+        {
+          number: "01",
+          title: "Aggiungi la tua auto",
+          description:
+            "Crea la scheda del veicolo con una foto e i dati principali. Richiede pochissimo tempo.",
+        },
+        {
+          number: "02",
+          title: "Registra gli interventi",
+          description:
+            "Inserisci il lavoro eseguito, la data, il chilometraggio e le note. Lo storico cresce con ogni nuova voce.",
+        },
+        {
+          number: "03",
+          title: "Rimani aggiornato",
+          description:
+            "Controlla i promemoria degli interventi in scadenza e condividi lo storico tramite un link quando ne hai bisogno.",
+        },
+      ],
+    },
+    valueSection: {
+      eyebrow: "Perché è utile",
+      headingLine: "I vantaggi di conservare",
+      headingAccent: "uno storico manutenzione ordinato",
+      intro:
+        "Documentare gli interventi aiuta a rispettare le scadenze, ritrovare le informazioni e mostrare come è stata curata l'auto quando arriva il momento di venderla.",
+      values: [
+        {
+          icon: TrendingUp,
+          title: "Valorizza la tua auto quando la vendi",
+          description:
+            "Uno storico documentato mostra i lavori effettuati, può ridurre i dubbi di chi acquista e aiutarti a motivare il prezzo richiesto.",
+        },
+        {
+          icon: ShieldCheck,
+          title: "Non dimenticare un intervento",
+          description:
+            "Trascurare la manutenzione può portare a guasti più costosi. Promemoria e indicatori di scadenza ti aiutano a intervenire in tempo.",
+        },
+        {
+          icon: FolderOpen,
+          title: "Tutti i registri in un solo posto",
+          description:
+            "Niente più ricevute smarrite e appunti sparsi. Gli interventi sono suddivisi per categoria e consultabili dal telefono.",
+        },
+      ],
+    },
+    businessSection: {
+      eyebrow: "Hai più veicoli?",
+      heading: "Adatta anche a famiglie e piccole flotte",
+      body:
+        "Che tu abbia due auto in famiglia o diversi mezzi aziendali, CarCare Diary ti aiuta a organizzare la manutenzione da un unico account.",
+      points: [
+        { icon: Car, text: "Registra gli interventi di ogni veicolo nello stesso account" },
+        {
+          icon: BarChart3,
+          text: "Consulta i costi di manutenzione dei veicoli (in base al piano)",
+        },
+        { icon: Building2, text: "Conserva uno storico separato e ordinato per ciascun mezzo" },
+      ],
+      ctaLabel: "Scopri CarCare Diary per le aziende",
+      ctaTo: "/it/gestione-manutenzione-flotte",
+    },
+    landingFaq: {
+      eyebrow: "Domande frequenti",
+      heading: "Domande frequenti su CarCare Diary",
+      intro: "Le risposte alle domande più comuni sull'app per la manutenzione auto.",
+      items: [
+        {
+          question: "Che cos'è CarCare Diary?",
+          answer:
+            "È un'app per iPhone e Android con cui registrare tagliandi e riparazioni, controllare il chilometraggio, ricevere promemoria e creare uno storico della manutenzione da condividere.",
+        },
+        {
+          question: "CarCare Diary è gratis?",
+          answer:
+            "Sì. Il piano gratuito permette di gestire un veicolo e utilizzare il registro manutenzione, il chilometraggio, i promemoria e lo storico condivisibile. Sono disponibili piani a pagamento per più veicoli e funzioni aggiuntive.",
+        },
+        {
+          question: "Quali interventi posso registrare?",
+          answer:
+            "Cambi d'olio, pastiglie dei freni, filtri, candele, rotazione e sostituzione degli pneumatici, fluidi, controlli, batterie e molto altro. Ogni voce può contenere data, chilometraggio, specifiche e note.",
+        },
+        {
+          question: "Come funzionano i promemoria?",
+          answer:
+            "L'app calcola gli interventi in scadenza in base allo storico, al chilometraggio attuale e agli intervalli configurati. Puoi controllare lo stato di ogni manutenzione e ricevere un avviso quando previsto.",
+        },
+        {
+          question: "Posso condividere lo storico della mia auto?",
+          answer:
+            "Sì. Puoi generare un link pubblico allo storico condivisibile del veicolo. È utile quando vendi l'auto: gli interessati possono consultare gli interventi documentati.",
+        },
+        {
+          question: "Posso gestire più veicoli?",
+          answer:
+            "Il piano gratuito include un veicolo, Base ne supporta fino a tre e Pro consente di gestirne di più secondo le condizioni del piano in vigore. Ogni mezzo ha il proprio registro e i propri promemoria.",
+        },
+        {
+          question: "CarCare Diary è disponibile per iPhone e Android?",
+          answer: "Sì. Puoi scaricarla gratuitamente dall'App Store e da Google Play.",
+        },
+        {
+          question: "A cosa serve uno storico quando vendo l'auto?",
+          answer:
+            "Documenta quali interventi sono stati effettuati. Con CarCare Diary puoi condividerli mediante un link e dare ai potenziali acquirenti un quadro più chiaro della manutenzione del veicolo.",
+        },
+      ],
+    },
+    downloadCta: {
+      eyebrow: "Scarica l'app",
+      headingLine: "Inizia a tenere sotto controllo la manutenzione della tua auto",
+      headingAccent: "da oggi",
+      body:
+        "CarCare Diary è gratuita per iPhone e Android. Registra gli interventi, aggiorna il chilometraggio, consulta i promemoria e condividi lo storico della manutenzione.",
+      link1: { label: "App manutenzione auto", to: "/it/app-manutenzione-auto" },
+      link2: { label: "Storico manutenzione", to: "/it/storico-manutenzione-auto" },
+      link3: { label: "Registro manutenzione", to: "/it/registro-manutenzione-auto" },
     },
   },
 };

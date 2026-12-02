@@ -11,4 +11,5 @@ interface ImportMetaEnv {
   readonly VITE_FR_POC: boolean;
   readonly VITE_DE_POC: boolean;
   readonly VITE_ES_POC: boolean;
+  readonly VITE_IT_POC: boolean;
 }

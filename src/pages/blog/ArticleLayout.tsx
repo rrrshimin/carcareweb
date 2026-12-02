@@ -19,6 +19,13 @@ import {
   isEsBlogSitePath,
   isEsLocalizedMarketingPath,
 } from "../../es-poc/esSiteChrome";
+import {
+  IT_BLOG_HUB_PATH,
+  IT_HOME_PATH,
+  IT_SITE,
+  isItBlogSitePath,
+  isItLocalizedMarketingPath,
+} from "../../it-poc/itSiteChrome";
 
 interface ArticleLayoutProps {
   children: React.ReactNode;
@@ -33,10 +40,13 @@ export function ArticleLayout({ children, title }: ArticleLayoutProps) {
   const deMarketing = isDeLocalizedMarketingPath(pathname) && !deBlog;
   const esBlog = isEsLocalizedMarketingPath(pathname) && isEsBlogSitePath(pathname);
   const esMarketing = isEsLocalizedMarketingPath(pathname) && !esBlog;
+  const itBlog = isItLocalizedMarketingPath(pathname) && isItBlogSitePath(pathname);
+  const itMarketing = isItLocalizedMarketingPath(pathname) && !itBlog;
   const fr = frBlog || frMarketing;
   const de = deBlog || deMarketing;
   const es = esBlog || esMarketing;
-  const locale = es ? "es" : de ? "de" : fr ? "fr" : "en";
+  const it = itBlog || itMarketing;
+  const locale = it ? "it" : es ? "es" : de ? "de" : fr ? "fr" : "en";
 
   useEffect(() => {
     const breadcrumb = buildBreadcrumbJsonLd(title, window.location.pathname, {
@@ -55,7 +65,11 @@ export function ArticleLayout({ children, title }: ArticleLayoutProps) {
     };
   }, [title, locale]);
 
-  const guidesPath = es
+  const guidesPath = it
+    ? itBlog
+      ? IT_BLOG_HUB_PATH
+      : IT_HOME_PATH
+    : es
     ? esBlog
       ? ES_BLOG_HUB_PATH
       : ES_HOME_PATH
@@ -68,14 +82,20 @@ export function ArticleLayout({ children, title }: ArticleLayoutProps) {
           ? FR_BLOG_HUB_PATH
           : "/fr"
         : "/blog";
-  const homeLabel = es
+  const homeLabel = it
+    ? IT_SITE.breadcrumbHome
+    : es
     ? ES_SITE.breadcrumbHome
     : de
       ? DE_SITE.breadcrumbHome
       : fr
         ? FR_SITE.breadcrumbHome
         : "Home";
-  const guidesLabel = esBlog
+  const guidesLabel = itBlog
+    ? IT_SITE.breadcrumbGuides
+    : itMarketing
+      ? "Home prodotto"
+      : esBlog
     ? ES_SITE.breadcrumbGuides
     : esMarketing
       ? "Inicio de producto"
@@ -103,7 +123,7 @@ export function ArticleLayout({ children, title }: ArticleLayoutProps) {
           <div className="max-w-[1280px] mx-auto">
             <nav className="flex items-center gap-1.5 text-sm text-muted">
               <Link
-                to={es ? ES_HOME_PATH : de ? DE_HOME_PATH : "/"}
+                to={it ? IT_HOME_PATH : es ? ES_HOME_PATH : de ? DE_HOME_PATH : fr ? "/fr" : "/"}
                 className="hover:text-white transition-colors"
               >
                 {homeLabel}

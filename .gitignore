@@ -6,6 +6,9 @@ dist-ssr-fr-prod
 dist-es-preview
 dist-ssr-es-poc
 dist-ssr-es-prod
+dist-it-preview
+dist-ssr-it-poc
+dist-ssr-it-prod
 .env
 .env.local
 *.tsbuildinfo

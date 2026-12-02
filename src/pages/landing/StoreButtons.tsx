@@ -2,6 +2,7 @@ import { useLocation } from "react-router-dom";
 import appleLogoSrc from "../../assets/AppleLogo.svg";
 import { DE_SITE } from "../../de-poc/deSiteChrome";
 import { ES_SITE } from "../../es-poc/esSiteChrome";
+import { IT_SITE } from "../../it-poc/itSiteChrome";
 import { getMarketingLocale } from "./marketingLocale";
 
 export const APP_STORE_URL =
@@ -30,6 +31,13 @@ function localizedAppStoreDefaults():
   | undefined {
   const { pathname } = useLocation();
   const locale = getMarketingLocale(pathname);
+  if (locale === "it") {
+    return {
+      kicker: IT_SITE.store.appStoreKicker,
+      storeName: IT_SITE.store.appStoreName,
+      ariaLabel: IT_SITE.store.appStoreAria,
+    };
+  }
   if (locale === "es") {
     return {
       kicker: ES_SITE.store.appStoreKicker,
@@ -50,6 +58,13 @@ function localizedPlayStoreDefaults():
   | undefined {
   const { pathname } = useLocation();
   const locale = getMarketingLocale(pathname);
+  if (locale === "it") {
+    return {
+      kicker: IT_SITE.store.playKicker,
+      storeName: IT_SITE.store.playName,
+      ariaLabel: IT_SITE.store.playAria,
+    };
+  }
   if (locale === "es") {
     return {
       kicker: ES_SITE.store.playKicker,

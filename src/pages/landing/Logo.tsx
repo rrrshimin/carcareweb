@@ -3,6 +3,7 @@ import logoWhite from "../../assets/logo-white.png";
 import { FR_HOME_PATH, isFrLocalizedMarketingPath } from "../../fr-poc/frSiteChrome";
 import { DE_HOME_PATH, isDeLocalizedMarketingPath } from "../../de-poc/deSiteChrome";
 import { ES_HOME_PATH, isEsLocalizedMarketingPath } from "../../es-poc/esSiteChrome";
+import { IT_HOME_PATH, isItLocalizedMarketingPath } from "../../it-poc/itSiteChrome";
 
 export function Logo({
   size = "default",
@@ -12,7 +13,9 @@ export function Logo({
   className?: string;
 }) {
   const { pathname } = useLocation();
-  const homeTo = isEsLocalizedMarketingPath(pathname)
+  const homeTo = isItLocalizedMarketingPath(pathname)
+    ? IT_HOME_PATH
+    : isEsLocalizedMarketingPath(pathname)
     ? ES_HOME_PATH
     : isDeLocalizedMarketingPath(pathname)
       ? DE_HOME_PATH
